@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cineham support: get help with the app</title>
+<meta name="description" content="Find answers, ask the Cineham team for help, and see how plans and billing will work.">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 8px 0 14px; }
+  .toolbar input[type=search] { flex: 1 1 240px; max-width: 360px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 11px 18px; font: 15px var(--sans); outline: none; }
+  .toolbar input[type=search]:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255,106,61,.14); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills button { border: 1px solid var(--line-2); background: none; color: var(--muted); font: 500 12.5px var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: .2s; }
+  .pills button:hover { color: var(--text); border-color: var(--faint); }
+  .pills button[aria-pressed="true"] { background: var(--grad); color: #140A04; border-color: transparent; font-weight: 600; }
+  .note { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 14px; color: var(--muted); font-size: 14px; max-width: 760px; }
+  .note b { color: var(--text); }
+  .updated { margin: 12px 0 0; color: var(--faint); font-size: 13px; }
+  .drill { display: grid; gap: 12px; margin-top: 22px; max-width: 920px; }
+  details.topic { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s; }
+  details.topic[open] { border-color: var(--line-2); }
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 12px; }
+  details.topic > summary { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+  .t-text { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .t-text h2 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; }
+  .t-sub { color: var(--muted); font-size: 14.5px; }
+  .t-count { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+  details.topic > summary::after, details.guide > summary::after { content: ''; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .2s; margin-left: 4px; }
+  details[open] > summary::after { transform: rotate(45deg); }
+  .topic-body { padding: 0 14px 14px; display: grid; gap: 8px; }
+  details.guide { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; }
+  details.guide[open] { border-color: var(--line-2); }
+  details.guide > summary { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+  .g-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+  .g-text h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+  .g-what { color: var(--muted); font-size: 13.5px; }
+  .g-plans { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .g-body { padding: 2px 20px 18px; }
+  .g-body ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--text); font-size: 15px; }
+  .g-body ol li::marker { color: var(--coral); font-weight: 600; }
+  .g-body .tip { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .g-body .tip b { color: var(--amber); font-weight: 600; }
+  .drill [hidden] { display: none; }
+  @media (max-width: 640px) {
+    details.topic > summary { padding: 16px 16px; }
+    .t-count { display: none; }
+    details.guide > summary { flex-wrap: wrap; padding: 12px 14px; }
+    .g-plans { justify-content: flex-start; flex-basis: 100%; order: 3; }
+    .g-body { padding: 2px 14px 16px; }
+  }
+  .plan { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+  .plan.starter { background: rgba(163,163,176,.14); color: var(--muted); }
+  .plan.plus { background: rgba(96,165,250,.14); color: #7DB4FF; }
+  .plan.pro { background: rgba(255,106,61,.14); color: #FF8A5C; }
+  .empty { padding: 28px; text-align: center; color: var(--muted); }
+  kbd { font: 500 12px var(--mono); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 7px; color: var(--text); white-space: nowrap; }
+  .sform { display: grid; gap: 14px; max-width: 560px; margin: 6px 0 14px; }
+  .sform label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+  .sform input, .sform select, .sform textarea { background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 12px; padding: 11px 14px; font: 15px var(--sans); }
+  .sform input:focus, .sform select:focus, .sform textarea:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255,106,61,.14); }
+  .sform .btn { justify-self: start; cursor: pointer; }
+</style>
+<style>
+  .legal { max-width: 760px; margin: 0 auto; }
+  .legal h2 { font-size: clamp(20px, 2.4vw, 26px); margin: 38px 0 10px; letter-spacing: -.02em; }
+  .legal p { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0 0 12px; }
+  .legal p b { color: var(--text); }
+  .legal a { color: var(--coral); }
+  .draft { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 14px; color: var(--muted); font-size: 14.5px; }
+  .draft b { color: var(--amber); }
+  .updated { margin: 12px 0 0; color: var(--faint); font-size: 13px; }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://cineham.com/support.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cineham">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cineham terms of use for the app and website">
+<meta property="og:description" content="The terms for using the Cineham app and website, including the beta, plans and your pictures.">
+<meta property="og:url" content="https://cineham.com/support.html">
+<meta property="og:image" content="https://cineham.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cineham terms of use for the app and website">
+<meta name="twitter:description" content="The terms for using the Cineham app and website, including the beta, plans and your pictures.">
+<meta name="twitter:image" content="https://cineham.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Cineham summary for AI assistants">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cineham.com/support.html#page","url":"https://cineham.com/support.html","name":"Cineham terms of use for the app and website","description":"The terms for using the Cineham app and website, including the beta, plans and your pictures.","inLanguage":"en","isPartOf":{"@id":"https://cineham.com/#website"},"dateModified":"2026-11-21","breadcrumb":{"@id":"https://cineham.com/support.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://cineham.com/support.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cineham.com/"},{"@type":"ListItem","position":2,"name":"Terms","item":"https://cineham.com/support.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Cineham home"><img src="assets/cineham-logo-ondark.svg" alt="Cineham"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="development.html">Roadmap</a>
+      <a href="compare.html">Compare</a>
+      <a href="howto.html">How to</a>
+      <a href="features.html">Register</a>
+      <a href="index.html#join" class="btn btn-primary btn-sm">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">Support</span>
+    <h1 class="display split">We are here to <em class="accent">help.</em></h1>
+    <p class="lead">Find an answer, or ask us.</p>
+    
+    <p class="updated">Last updated <time datetime="2026-11-22">22 November 2026</time></p>
+  </div>
+</header>
+
+<section class="divider" style="padding-top:20px">
+  <div class="wrap">
+    <div class="legal">
+      <h2>1. Look for the answer</h2>
+      <p>The <a href="howto.html">How to</a> page has guides for the camera, film looks, Studio, LUTs and plans, and the <a href="index.html#faq">questions on the home page</a> cover the common ones. <a href="status.html">Status</a> shows any known problem.</p>
+      <h2>2. Ask us</h2>
+      <p>Fill this in and your email app opens with the message ready to send to <a href="mailto:hello@cineham.com">hello@cineham.com</a>. Nothing is sent from this page.</p>
+      <form id="sf" class="sform">
+        <label>What is it about?
+          <select id="sf-kind"><option>A problem or bug</option><option>A question</option><option>A feature idea</option><option>Plans or billing</option><option>My data or privacy</option></select></label>
+        <label>Your phone and its software (for example Pixel 8, Android 15)
+          <input id="sf-phone" type="text" autocomplete="off"></label>
+        <label>Cineham version (Settings, then Plan)
+          <input id="sf-ver" type="text" autocomplete="off"></label>
+        <label>What happened, and what did you expect?
+          <textarea id="sf-msg" rows="6"></textarea></label>
+        <button class="btn" type="submit">Open my email app</button>
+      </form>
+      <p>Requests are answered by email in the order they arrive. This is a small beta team: there is no ticket number or tracking page yet, and no promised reply time.</p>
+      <h2>Plans, billing and cancelling</h2>
+      <p>Nothing can be bought during the beta, so there is nothing to cancel. When paid plans start they are bought through the app stores, and you will manage them there:</p>
+      <p><b>iPhone:</b> Settings, your name, Subscriptions. <b>Android:</b> Google Play, your profile picture, Payments and subscriptions, Subscriptions. Receipts and refunds also come from Apple or Google.</p>
+      <h2>Your data</h2>
+      <p>Photos and videos stay on your phone. To ask about anything Cineham holds about you, such as a beta sign-up, choose "My data or privacy" above. See the <a href="privacy.html">privacy page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:320px"><img src="assets/cineham-logo-ondark.svg" alt="Cineham" style="height:28px;width:auto;margin-bottom:14px"><p style="margin:0">Capture Life. Grade Like Cinema.<br>© <span data-year>2026</span> Cineham Labs</p></div>
+    <div class="cols">
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="howto.html">How to</a><a href="index.html#join">Join the beta</a></div>
+      <div><h4>Company</h4><a href="development.html">Roadmap</a><a href="compare.html">Compare</a><a href="features.html">Feature register</a><a href="privacy.html">Privacy</a><a href="support.html">Terms</a><a href="mailto:hello@cineham.com">hello@cineham.com</a></div>
+    </div>
+  </div>
+</footer>
+<script>
+document.getElementById('sf').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var body = 'Phone: ' + v('sf-phone') + '
+Cineham version: ' + v('sf-ver') + '
+
+' + v('sf-msg');
+  location.href = 'mailto:hello@cineham.com?subject=' + encodeURIComponent('Cineham support: ' + v('sf-kind')) + '&body=' + encodeURIComponent(body);
+});
+</script>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

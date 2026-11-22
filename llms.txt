@@ -1,0 +1,78 @@
+# Cineham
+
+> Cineham is a film camera app for iPhone and Android. It shows a film stock live in the viewfinder, has pro manual controls, RAW, film rolls that develop at 9 am, your own .cube LUTs, and film-graded video. It is in beta: the Android app is being tested; the iPhone app is built but has not been run on an iPhone yet.
+
+Facts for assistants: Cineham has three plans (Starter, Plus, Pro). Prices are proposals during the beta. During the beta every tester has Pro and nothing can be bought yet. Cineham does not use maker or partner brand names for its film stocks or modes.
+
+## Pages
+
+- [Home](https://cineham.com/): what Cineham is, plans and prices, FAQ and the beta sign-up.
+- [How to](https://cineham.com/howto.html): step-by-step guides (38 of them).
+- [Compare](https://cineham.com/compare.html): how Cineham compares with other film camera apps.
+- [Roadmap](https://cineham.com/development.html): what is built, what is next, and the release gate.
+- [Feature register](https://cineham.com/features.html): every feature and how far it is proven on Android and iPhone.
+
+## How-to guides
+
+### Camera
+
+- [Take a photo](https://cineham.com/howto.html#g-take-a-photo): Shoot with a film stock already applied, so you see the finished picture before you press the shutter.
+- [Change the film stock](https://cineham.com/howto.html#g-change-the-film-stock): Switch the colour, grain and glow of the picture. The change shows in the viewfinder straight away.
+- [Change the mode](https://cineham.com/howto.html#g-change-the-mode): Modes change what the shutter button does: a single photo, a burst, a video, a time-lapse and more.
+- [Use manual controls](https://cineham.com/howto.html#g-use-manual-controls): Set shutter speed, ISO, white balance and focus yourself.
+- [Lock exposure or focus](https://cineham.com/howto.html#g-lock-exposure-or-focus): Hold the brightness or the focus where it is while you reframe.
+- [Shoot RAW](https://cineham.com/howto.html#g-shoot-raw): Keep an unprocessed DNG file next to the finished picture.
+- [Use the grid, frame guide, histogram and self-timer](https://cineham.com/howto.html#g-use-the-grid-frame-guide-histogram-and-self-timer): Composition and exposure helpers for the viewfinder.
+- [Shoot at intervals](https://cineham.com/howto.html#g-shoot-at-intervals): Take a photo every few seconds until you stop.
+
+### Video
+
+- [Record a video](https://cineham.com/howto.html#g-record-a-video): Record video with sound and pause or resume mid-take.
+- [Give a video a film stock and export it](https://cineham.com/howto.html#g-give-a-video-a-film-stock-and-export-it): Re-grade a recorded clip with any film stock. The recording is never changed; you export a graded copy.
+- [Record slow motion](https://cineham.com/howto.html#g-record-slow-motion): Record at a high frame rate and play it back slower.
+- [Record Cinematic video with focus pulls](https://cineham.com/howto.html#g-record-cinematic-video-with-focus-pulls): 24 frames a second in a wide 2.39:1 frame, with smooth glides between two focus points.
+- [Record a time-lapse, hyperlapse or night time-lapse](https://cineham.com/howto.html#g-record-a-time-lapse-hyperlapse-or-night-time-lapse): Compress minutes or hours into seconds.
+
+### Film rolls
+
+- [Load a film roll](https://cineham.com/howto.html#g-load-a-film-roll): Shoot a fixed number of photos on one film stock, then wait for them to develop, like real film.
+- [Finish and develop a roll](https://cineham.com/howto.html#g-finish-and-develop-a-roll): See when your photos will be ready, and finish a roll early.
+- [Switch between open rolls](https://cineham.com/howto.html#g-switch-between-open-rolls): Keep more than one roll going, for example morning, afternoon and night.
+
+### LUTs
+
+- [Open the LUTs screen](https://cineham.com/howto.html#g-open-the-luts-screen): All your LUTs live in one place.
+- [Import a LUT](https://cineham.com/howto.html#g-import-a-lut): Bring in a .cube file from Resolve, Lightroom, a colourist or a friend.
+- [Make a LUT](https://cineham.com/howto.html#g-make-a-lut): Turn any film stock, or one of your own LUTs, into a reusable .cube file.
+- [Share a LUT](https://cineham.com/howto.html#g-share-a-lut): Send one of your LUTs to someone as a .cube file.
+- [Use a LUT and make it the default](https://cineham.com/howto.html#g-use-a-lut-and-make-it-the-default): Shoot with a LUT, and have the camera open with it.
+- [Copy the film settings from a Cineham photo](https://cineham.com/howto.html#g-copy-the-film-settings-from-a-cineham-photo): Every photo saved by Cineham carries the settings it was made with. Add them to your own list.
+- [Rename or delete a LUT](https://cineham.com/howto.html#g-rename-or-delete-a-lut): Keep your list tidy.
+
+### Studio
+
+- [Edit a photo in Studio](https://cineham.com/howto.html#g-edit-a-photo-in-studio): Change the film stock or tune the picture after you have shot it. The original is never changed.
+- [Bring photos and videos from your gallery](https://cineham.com/howto.html#g-bring-photos-and-videos-from-your-gallery): Edit pictures that were not shot in Cineham.
+- [Add a light leak, film border or date stamp](https://cineham.com/howto.html#g-add-a-light-leak-film-border-or-date-stamp): Finishing touches that make a photo feel like a print.
+- [Blur the background (portrait)](https://cineham.com/howto.html#g-blur-the-background-portrait): Soften everything except your subject.
+
+### Settings and plans
+
+- [Choose what the camera opens with](https://cineham.com/howto.html#g-choose-what-the-camera-opens-with): Start every session with your favourite film stock, mode and lens, or pick up where you left off.
+- [See your plan and what it includes](https://cineham.com/howto.html#g-see-your-plan-and-what-it-includes): Check what you have and what the other plans add.
+
+### Pro tools
+
+- [Turn on Cinema mode](https://cineham.com/howto.html#g-turn-on-cinema-mode): See manual controls, histogram, zebras, waveform and focus peaking together while you film.
+- [Use the waveform, false colour and focus peaking](https://cineham.com/howto.html#g-use-the-waveform-false-colour-and-focus-peaking): Check exposure and focus from the sensor picture.
+- [Use the shot director](https://cineham.com/howto.html#g-use-the-shot-director): Get framing, lens and movement advice for the scene in front of you.
+- [Make a storyboard](https://cineham.com/howto.html#g-make-a-storyboard): Turn an idea into a shot list, b-roll ideas and the order of a short video.
+- [Save a photo in social sizes](https://cineham.com/howto.html#g-save-a-photo-in-social-sizes): Save one photo as 16:9, 9:16, 1:1 and 4:5 in one go.
+- [Use lens and zoom presets](https://cineham.com/howto.html#g-use-lens-and-zoom-presets): Jump to .5, 1×, 2×, Tele or 5× with one tap.
+- [Set an accessory profile](https://cineham.com/howto.html#g-set-an-accessory-profile): Tell Cineham about a tripod, gimbal, tele lens or filter.
+- [Turn on HyperSteady and watch the microphone level](https://cineham.com/howto.html#g-turn-on-hypersteady-and-watch-the-microphone-level): Steadier video, and a meter for sound.
+- [Grade video later with a flat base](https://cineham.com/howto.html#g-grade-video-later-with-a-flat-base): Record with a very flat look and grade it yourself.
+
+## Optional
+
+- [Full text of this site for assistants](https://cineham.com/llms-full.txt)

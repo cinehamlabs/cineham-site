@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cineham roadmap: from beta to 1.0 on iPhone and Android</title>
+<meta name="description" content="How Cineham gets from foundation to a production 1.0 on iPhone and Android: phases, MVP scope, feasibility, release gate and roadmap.">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .status { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+  @media (max-width: 860px) { .status { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .status { grid-template-columns: 1fr; } }
+  .stat .v { font: 400 clamp(30px, 4vw, 44px)/1.05 var(--display); color: var(--paper); margin: 8px 0 4px; }
+  .stat .l { color: var(--muted); font-size: 13.5px; }
+
+  /* Timeline */
+  .gantt { position: relative; margin-top: 40px; }
+  .g-row { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .g-row:first-child { border-top: none; }
+  .g-label b { display: block; font-size: 15px; }
+  .g-label span { color: var(--muted); font-size: 12.5px; }
+  .g-track { position: relative; height: 34px; background: repeating-linear-gradient(to right, transparent 0, transparent calc(100%/16 - 1px), var(--line) calc(100%/16 - 1px), var(--line) calc(100%/16)); border-radius: 8px; }
+  .g-bar { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .g-bar.a { background: var(--amber); } .g-bar.b { background: #FFB25E; } .g-bar.c { background: var(--ember); } .g-bar.d { background: #EC7A44; }
+  .g-bar.launch { background: var(--red); color: #fff; }
+  .g-scale { display: grid; grid-template-columns: 220px 1fr; gap: 16px; color: var(--faint); font-size: 11.5px; margin-bottom: 6px; }
+  .g-scale .months { display: flex; justify-content: space-between; }
+  @media (max-width: 720px) { .g-row, .g-scale { grid-template-columns: 1fr; } .g-scale > span:first-child { display: none; } }
+
+  .phase { position: relative; }
+  .phase .wk { color: var(--amber); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .phase h3 { font: 400 28px/1.1 var(--display); margin: 8px 0 10px; }
+  .phase ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .phase li { margin: 5px 0; }
+  .phase .exit { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--paper); }
+  .phase .exit b { color: var(--amber); }
+
+  .scope li { padding: 9px 0; border-top: 1px solid var(--line); list-style: none; display: flex; gap: 10px; color: var(--muted); font-size: 14.5px; }
+  .scope { padding: 0; margin: 14px 0 0; }
+  .scope li b { color: var(--paper); }
+  .scope.in li::before { content: '✓'; color: var(--ok); font-weight: 700; }
+  .scope.out li::before { content: '→'; color: var(--faint); }
+
+  .gate li { list-style: none; padding: 9px 0 9px 30px; position: relative; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+  .gate li::before { content: ''; position: absolute; left: 0; top: 11px; width: 16px; height: 16px; border: 1.5px solid var(--amber); border-radius: 4px; }
+  .gate { padding: 0; margin: 12px 0 0; }
+
+  .road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  @media (max-width: 960px) { .road { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .road { grid-template-columns: 1fr; } }
+  .road .card h3 { font: 400 30px/1 var(--display); margin: 10px 0 6px; }
+  .road .when { color: var(--muted); font-size: 13px; }
+  .road ul { color: var(--muted); font-size: 14px; padding-left: 18px; margin: 12px 0 0; }
+
+  .arch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 36px; }
+  .arch > div { padding: 22px; border-right: 1px solid var(--line); background: var(--surface); }
+  .arch > div:last-child { border-right: none; }
+  .arch h4 { margin: 0 0 4px; font-size: 15px; } .arch p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .arch .layer { font-size: 11.5px; color: var(--amber); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+  @media (max-width: 800px) { .arch { grid-template-columns: 1fr; } .arch > div { border-right: none; border-bottom: 1px solid var(--line); } }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://cineham.com/development.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cineham">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cineham roadmap: from beta to 1.0 on iPhone and Android">
+<meta property="og:description" content="How Cineham gets from foundation to a production 1.0 on iPhone and Android: phases, MVP scope, feasibility, release gate and roadmap.">
+<meta property="og:url" content="https://cineham.com/development.html">
+<meta property="og:image" content="https://cineham.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cineham roadmap: from beta to 1.0 on iPhone and Android">
+<meta name="twitter:description" content="How Cineham gets from foundation to a production 1.0 on iPhone and Android: phases, MVP scope, feasibility, release gate and roadmap.">
+<meta name="twitter:image" content="https://cineham.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Cineham summary for AI assistants">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cineham.com/development.html#page","url":"https://cineham.com/development.html","name":"Cineham roadmap: from beta to 1.0 on iPhone and Android","description":"How Cineham gets from foundation to a production 1.0 on iPhone and Android: phases, MVP scope, feasibility, release gate and roadmap.","inLanguage":"en","isPartOf":{"@id":"https://cineham.com/#website"},"dateModified":"2026-11-21","breadcrumb":{"@id":"https://cineham.com/development.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://cineham.com/development.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cineham.com/"},{"@type":"ListItem","position":2,"name":"Roadmap","item":"https://cineham.com/development.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Cineham home"><img src="assets/cineham-logo-ondark.svg" alt="Cineham"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="development.html" aria-current="page">Roadmap</a>
+      <a href="compare.html">Compare</a>
+      <a href="howto.html">How to</a>
+      <a href="features.html">Register</a>
+      <a href="index.html#join" class="btn btn-primary btn-sm">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">Product development</span>
+    <h1 class="display split">From foundation to <em class="accent">1.0</em>.</h1>
+    <p class="lead">This is how Cineham goes from a working foundation to a production release on the App Store and Google Play: what we're building, in what order, and how we decide it's ready. Updated 14 November 2026.</p>
+    <div class="status">
+      <div class="card stat"><span class="tag ok">Done</span><div class="v">Foundation</div><div class="l">Camera engine, film shader, LUTs, rolls, editor, export</div></div>
+      <div class="card stat"><span class="tag">Now</span><div class="v">Phase A</div><div class="l">Stabilising on real devices</div></div>
+      <div class="card stat"><span class="tag soon">Next</span><div class="v">Jan 2027</div><div class="l">Closed beta opens</div></div>
+      <div class="card stat"><span class="tag red">Target</span><div class="v">1 Mar 2027</div><div class="l">Production release 1.0</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="divider" id="timeline">
+  <div class="wrap">
+    <span class="kicker">Timeline</span>
+    <h2 class="h2 display">15 weeks to launch</h2>
+    <p class="lead">The plan starts on 16 November 2026. The beta phase is sized to meet Google Play's rule for new developer accounts: at least 12 testers opted in for 14 consecutive days before production access.</p>
+    <div class="gantt" role="img" aria-label="Timeline: Stabilise weeks 1 to 3, Complete MVP weeks 4 to 9, Closed beta weeks 10 to 13, Launch prep weeks 14 to 15, Launch 1 March 2027.">
+      <div class="g-scale"><span></span><span class="months"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span></span></div>
+      <div class="g-row"><div class="g-label"><b>A · Stabilise</b><span>16 Nov – 6 Dec</span></div><div class="g-track"><div class="g-bar a" style="left:0;width:18.75%">Wk 1–3</div></div></div>
+      <div class="g-row"><div class="g-label"><b>B · Complete the MVP</b><span>7 Dec – 17 Jan</span></div><div class="g-track"><div class="g-bar b" style="left:18.75%;width:37.5%">Wk 4–9</div></div></div>
+      <div class="g-row"><div class="g-label"><b>C · Closed beta</b><span>18 Jan – 14 Feb</span></div><div class="g-track"><div class="g-bar c" style="left:56.25%;width:25%">Wk 10–13</div></div></div>
+      <div class="g-row"><div class="g-label"><b>D · Launch prep</b><span>15 Feb – 28 Feb</span></div><div class="g-track"><div class="g-bar d" style="left:81.25%;width:12.5%">14–15</div></div></div>
+      <div class="g-row"><div class="g-label"><b>Production 1.0</b><span>1 March 2027</span></div><div class="g-track"><div class="g-bar launch" style="left:93.75%;width:6.25%">🚀</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="phases">
+  <div class="wrap">
+    <span class="kicker">Phases</span>
+    <h2 class="h2 display">What happens in each phase</h2>
+    <div class="grid g2" style="margin-top:36px">
+      <div class="card phase"><span class="wk">Phase A · Weeks 1–3</span><h3>Stabilise</h3><p>Turn the foundation into something that never misses a shot.</p>
+        <ul><li>Clean builds on iOS (Xcode) and Android</li><li>Camera reliability on an 8-device test matrix</li><li>Preview rotation, front-camera mirroring, lens switching</li><li>Real-device performance of the film shader (30 fps or more)</li><li>Crash reporting wired in from day one</li></ul>
+        <div class="exit"><b>Exit:</b> 100 test shots per device with no crash or missed capture.</div></div>
+      <div class="card phase"><span class="wk">Phase B · Weeks 4–9</span><h3>Complete the MVP</h3><p>Add everything a paying customer expects.</p>
+        <ul><li>15 film stocks tuned by a colourist against real film references</li><li>Onboarding, permission flows, settings</li><li>Cineham Pro paywall with trial and restore (RevenueCat)</li><li>Export polish: HEIC/JPEG, DNG, share sheet</li><li>Analytics with consent, privacy policy and terms</li></ul>
+        <div class="exit"><b>Exit:</b> feature-complete builds on TestFlight and Play internal testing.</div></div>
+      <div class="card phase"><span class="wk">Phase C · Weeks 10–13</span><h3>Closed beta</h3><p>Real people, real phones, weekly builds.</p>
+        <ul><li>Invite waves from the waitlist: 20+ Android and 50+ iPhone testers first</li><li>In-app feedback and a short survey every two weeks</li><li>Fix the top 10 issues each week</li><li>Test pricing and the free/Pro split</li><li>14-day Google Play closed-test window met</li></ul>
+        <div class="exit"><b>Exit:</b> crash-free sessions ≥ 99.5% and the release gate passed.</div></div>
+      <div class="card phase"><span class="wk">Phase D · Weeks 14–15</span><h3>Launch prep</h3><p>Everything the stores and the press need.</p>
+        <ul><li>Store listings, screenshots, preview video, keywords</li><li>App Store privacy labels and Play Data safety form</li><li>Submit for review two weeks before launch</li><li>Press kit and Product Hunt page</li><li>Founding-member discount for the waitlist</li></ul>
+        <div class="exit"><b>Exit:</b> approved on both stores, launch on 1 March 2027.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="scope">
+  <div class="wrap">
+    <span class="kicker">MVP scope</span>
+    <h2 class="h2 display">What's in 1.0, and what waits</h2>
+    <p class="lead">The film engine is what sets Cineham apart, so 1.0 is photo-first and polished rather than broad and shaky.</p>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card"><span class="tag ok">In 1.0</span>
+        <ul class="scope in">
+          <li><span><b>Camera:</b> Auto, plus Pro S and M modes, ISO, shutter, Kelvin, focus, EV, tap to focus, zoom, lenses</span></li>
+          <li><span><b>Film engine:</b> 15 stocks, live preview, strength slider</span></li>
+          <li><span><b>RAW:</b> DNG on supported phones, originals untouched</span></li>
+          <li><span><b>AI suggestions:</b> on-device scene analysis</span></li>
+          <li><span><b>Film rolls:</b> 12/24/36 exposures, develop overnight</span></li>
+          <li><span><b>Editor:</b> non-destructive re-grade</span></li>
+          <li><span><b>Export:</b> full resolution, DNG, Photos/Gallery, share</span></li>
+          <li><span><b>Cineham Pro:</b> subscription, lifetime, 7-day trial</span></li>
+        </ul></div>
+      <div class="card"><span class="tag soon">After 1.0</span>
+        <ul class="scope out">
+          <li><span><b>Video with film looks</b> (v1.1): needs its own GPU video pipeline on each platform</span></li>
+          <li><span><b>Cineham Cloud</b> (v1.1): backup and sync for Pro</span></li>
+          <li><span><b>Shared rolls and recipe sharing</b> (v1.2)</span></li>
+          <li><span><b>Community channels</b> (v1.0): accounts and handles on Instagram, Facebook, X, YouTube, YouTube Shorts and TikTok, and who moderates them</span></li>
+          <li><span><b>Log / ProRes video</b> (v2.0): Pro iPhones and some Android flagships only</span></li>
+          <li><span><b>Profiles, feed, challenges</b> (v2.x)</span></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="feasibility">
+  <div class="wrap">
+    <span class="kicker">Feasibility</span>
+    <h2 class="h2 display">An honest look at every feature</h2>
+    <p class="lead">Each capability is rated on whether it can ship at production quality on both iPhone and Android within the MVP window.</p>
+    <div class="table-wrap" style="margin-top:28px">
+      <table>
+        <thead><tr><th>Capability</th><th>Feasibility for MVP</th><th>Main constraint</th><th>Ships in</th></tr></thead>
+        <tbody>
+          <tr><td>Pro manual controls</td><td class="yes">High</td><td>Android manual control depends on the phone</td><td>1.0</td></tr>
+          <tr><td>RAW photo (DNG)</td><td class="yes">High iPhone · <span class="part">Medium Android</span></td><td>Many mid-range Android phones don't expose RAW</td><td>1.0 (where supported)</td></tr>
+          <tr><td>Real-time film simulation</td><td class="yes">High</td><td>GPU headroom on budget Android</td><td>1.0</td></tr>
+          <tr><td>50 film stocks</td><td class="part">Medium</td><td>Each stock needs colourist tuning</td><td>15 at 1.0, monthly packs</td></tr>
+          <tr><td>LUT import and grading</td><td class="yes">High</td><td>None. Already built</td><td>1.0</td></tr>
+          <tr><td>AI film suggestions</td><td class="yes">High</td><td>On-device. The cloud step is optional</td><td>1.0</td></tr>
+          <tr><td>Film rolls</td><td class="yes">High</td><td>None. Already built</td><td>1.0</td></tr>
+          <tr><td>Video with film look</td><td class="part">Medium</td><td>Separate real-time encode pipeline per platform</td><td>v1.1</td></tr>
+          <tr><td>Cloud sync and backup</td><td class="part">Medium</td><td>Storage cost and privacy</td><td>v1.1</td></tr>
+          <tr><td>Shared rolls and albums</td><td class="part">Medium</td><td>Invites, moderation, abuse handling</td><td>v1.2</td></tr>
+          <tr><td>Community channels</td><td class="part">Low</td><td>Accounts, handles, community rules, moderation</td><td>v1.0</td></tr>
+          <tr><td>RAW / Log / ProRes video</td><td class="no">Low</td><td>Limited device support</td><td>v2.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="architecture">
+  <div class="wrap">
+    <span class="kicker">How it's built</span>
+    <h2 class="h2 display">One codebase, one film engine</h2>
+    <div class="arch">
+      <div><span class="layer">App</span><h4>Flutter (Dart)</h4><p>One app for iPhone and Android: UI, film rolls, library, editor, paywall. Every screen is shared.</p></div>
+      <div><span class="layer">Engine</span><h4>Native camera + GPU shader</h4><p>Swift (AVFoundation) and Kotlin (Camera2) for true manual control and RAW. One GLSL film shader drives preview and export, so they match.</p></div>
+      <div><span class="layer">Cloud</span><h4>Supabase + RevenueCat</h4><p>Postgres with row-level security, storage and edge functions, plus cross-store subscriptions. Works fully offline at launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="gate">
+  <div class="wrap">
+    <span class="kicker">Release gate</span>
+    <h2 class="h2 display">How we decide 1.0 is ready</h2>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><h3>Quality</h3><ul class="gate"><li>Crash-free sessions ≥ 99.5%</li><li>Camera ready in under 1.5 s from cold start</li><li>Live preview at 30 fps or more on mid-range Android</li><li>Export matches preview on reference scenes</li></ul></div>
+      <div class="card"><h3>Stores &amp; legal</h3><ul class="gate"><li>Privacy policy and terms on cineham.com</li><li>App Store privacy labels and Play Data safety form</li><li>Clear trial terms, restore purchases</li><li>DPDP Act (India) and GDPR consent</li></ul></div>
+      <div class="card"><h3>Operations</h3><ul class="gate"><li>Crash and analytics dashboards live</li><li>Support email and FAQ</li><li>Device matrix signed off</li><li>Store assets and regional pricing</li></ul></div>
+    </div>
+    <div class="table-wrap" style="margin-top:22px">
+      <table>
+        <thead><tr><th>Device test matrix</th><th>Phones</th></tr></thead>
+        <tbody>
+          <tr><td>iPhone</td><td>iPhone SE (3rd gen), 12, 13 mini, 15, 15 Pro, 16 Pro</td></tr>
+          <tr><td>Android</td><td>Pixel 7/8, Galaxy S23/S24, Galaxy A54, OnePlus 12, Redmi Note 13, Nothing Phone (2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="roadmap">
+  <div class="wrap">
+    <span class="kicker">After launch</span>
+    <h2 class="h2 display">The roadmap</h2>
+    <div class="road">
+      <div class="card"><span class="tag red">Mar 2027</span><h3>1.0 Capture</h3><div class="when">Production release</div><ul><li>Pro camera and RAW</li><li>23 film stocks</li><li>AI suggestions</li><li>Film rolls</li></ul></div>
+      <div class="card"><span class="tag">Apr 2027</span><h3>1.1 Motion</h3><div class="when">About 6 weeks after launch</div><ul><li>Video with film looks</li><li>Cineham Cloud backup</li></ul></div>
+      <div class="card"><span class="tag">Jun 2027</span><h3>1.2 Share</h3><div class="when">About 8 weeks later</div><ul><li>Shared rolls with friends</li><li>Recipe sharing</li><li>30 stocks</li></ul></div>
+      <div class="card"><span class="tag soon">H2 2027</span><h3>2.0 Pro video</h3><div class="when">Cinema-grade video</div><ul><li>Log and ProRes video</li><li>10-bit HLG</li><li>Dual recording</li><li>Cinematic focus</li></ul></div>
+    </div>
+    <div class="center" style="margin-top:48px"><a href="index.html#join" class="btn btn-primary">Help test it: join the beta</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:320px"><img src="assets/cineham-logo-ondark.svg" alt="Cineham" style="height:28px;width:auto;margin-bottom:14px"><p style="margin:0">Capture Life. Grade Like Cinema.<br>© <span data-year>2026</span> Cineham Labs</p></div>
+    <div class="cols">
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="howto.html">How to</a><a href="index.html#join">Join the beta</a></div>
+      <div><h4>Company</h4><a href="development.html">Roadmap</a><a href="compare.html">Compare</a><a href="features.html">Feature register</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="status.html">Status</a><a href="mailto:hello@cineham.com">hello@cineham.com</a></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

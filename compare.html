@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cineham compared with other film camera apps</title>
+<meta name="description" content="How Cineham compares with Phlow, Lampa, VSCO Capture, mood.camera, Lapse, Dazz Cam, ProCCD, Blackmagic Camera and other camera apps.">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .matrix th:first-child, .matrix td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; width: 200px; min-width: 170px; font-weight: 600; white-space: normal; }
+  .matrix th:first-child { background: var(--ink-2); z-index: 2; }
+  /* Text wraps so all apps fit side by side; the table only scrolls on narrow screens. */
+  .matrix td, .matrix th { text-align: center; vertical-align: middle; padding: 12px 8px; font-size: 13px; line-height: 1.35; }
+  .matrix th { white-space: normal; font-size: 10.5px; letter-spacing: .06em; }
+  .matrix td:not(:first-child), .matrix th:not(:first-child) { min-width: 84px; }
+  .matrix th.hl, .matrix td.hl { min-width: 120px; }
+  .scroll-hint { color: var(--faint); font-size: 12.5px; margin: 10px 0 0; text-align: right; }
+  .matrix td:first-child, .matrix th:first-child { text-align: left; }
+  .matrix .grp td { background: var(--ink-2); color: var(--amber); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: left; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin: 18px 0 0; }
+  .legend span b { margin-right: 6px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+  .filters button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 8px 14px; font: 600 13px var(--sans); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+  .comp h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .comp .plat { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .comp dl { margin: 14px 0 0; display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; font-size: 13.5px; }
+  .comp dt { color: var(--faint); } .comp dd { margin: 0; color: var(--muted); }
+  .comp .gap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--paper); }
+  .comp .gap b { color: var(--amber); }
+  .comp[hidden] { display: none; }
+  .types .card h3 { font: 400 26px/1.1 var(--display); }
+  .why { counter-reset: w; }
+  .why .card { position: relative; padding-top: 56px; }
+  .why .card::before { counter-increment: w; content: counter(w, decimal-leading-zero); position: absolute; top: 16px; left: 24px; font: 500 13px var(--mono); letter-spacing: .1em; color: var(--amber); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://cineham.com/compare.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cineham">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cineham compared with other film camera apps">
+<meta property="og:description" content="How Cineham compares with Phlow, Lampa, VSCO Capture, mood.camera, Lapse, Dazz Cam, ProCCD, Blackmagic Camera and other camera apps.">
+<meta property="og:url" content="https://cineham.com/compare.html">
+<meta property="og:image" content="https://cineham.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cineham compared with other film camera apps">
+<meta name="twitter:description" content="How Cineham compares with Phlow, Lampa, VSCO Capture, mood.camera, Lapse, Dazz Cam, ProCCD, Blackmagic Camera and other camera apps.">
+<meta name="twitter:image" content="https://cineham.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Cineham summary for AI assistants">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cineham.com/compare.html#page","url":"https://cineham.com/compare.html","name":"Cineham compared with other film camera apps","description":"How Cineham compares with Phlow, Lampa, VSCO Capture, mood.camera, Lapse, Dazz Cam, ProCCD, Blackmagic Camera and other camera apps.","inLanguage":"en","isPartOf":{"@id":"https://cineham.com/#website"},"dateModified":"2026-11-21","breadcrumb":{"@id":"https://cineham.com/compare.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://cineham.com/compare.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cineham.com/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://cineham.com/compare.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Cineham home"><img src="assets/cineham-logo-ondark.svg" alt="Cineham"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="development.html">Roadmap</a>
+      <a href="compare.html" aria-current="page">Compare</a>
+      <a href="howto.html">How to</a>
+      <a href="features.html">Register</a>
+      <a href="index.html#join" class="btn btn-primary btn-sm">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">Competitors &amp; features</span>
+    <h1 class="display split">One camera instead of <em class="accent">six</em>.</h1>
+    <p class="lead">There are great camera apps out there, and most do one part of the job well. Here is how Cineham 1.0 compares feature by feature, and where each app shines.</p>
+  </div>
+</header>
+
+<section class="divider" id="matrix" style="padding-top:56px">
+  <div class="wrap">
+    <span class="kicker">Feature comparison</span>
+    <h2 class="h2 display">Side by side</h2>
+    <div class="table-wrap" style="margin-top:24px">
+      <table class="matrix">
+        <thead><tr>
+          <th scope="col">Feature</th><th scope="col" class="hl">Cineham 1.0</th><th scope="col">Phlow</th><th scope="col">Lampa</th><th scope="col">VSCO Capture</th><th scope="col">mood.camera</th><th scope="col">Lapse</th><th scope="col">Dazz Cam</th><th scope="col">ProCCD</th><th scope="col">Blackmagic Camera</th>
+        </tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="10">Platforms</td></tr>
+          <tr><td>iPhone</td><td class="hl yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td><td class="yes">✓</td></tr>
+          <tr><td>Android</td><td class="hl yes">✓ same features</td><td class="no">–</td><td class="no">–</td><td class="part">Separate VSCO app</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr class="grp"><td colspan="10">Capture</td></tr>
+          <tr><td>Live film-look preview</td><td class="hl yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><td>Manual ISO / shutter / WB</td><td class="hl yes">✓</td><td class="part">Partial</td><td class="part">Partial</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓ video</td></tr>
+          <tr><td>RAW stills</td><td class="hl yes">✓ where supported</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">No stills</td></tr>
+          <tr><td>Second screen: clean, film-graded feed on a monitor</td><td class="hl yes">✓ Android now, iPhone in beta</td><td class="unk">?</td><td class="unk">?</td><td class="unk">?</td><td class="unk">?</td><td class="unk">?</td><td class="unk">?</td><td class="unk">?</td><td class="unk">?</td></tr>
+          <tr><td>AI look suggestions</td><td class="hl yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+          <tr><td>Film rolls / delayed develop</td><td class="hl yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+          <tr class="grp"><td colspan="10">Create</td></tr>
+          <tr><td>Re-grade after capture</td><td class="hl yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">Via VSCO app</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><td>Import your own LUTs</td><td class="hl yes">✓ Pro</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+          <tr><td>Video</td><td class="hl part">v1.1</td><td class="part">Edits existing</td><td class="yes">Up to 4K/60</td><td class="part">1080p</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">Pro video</td></tr>
+          <tr class="grp"><td colspan="10">Price (US listing at review)</td></tr>
+          <tr><td>Paid tier</td><td class="hl">From $0.99/mo · Pro $3.99/mo · $49.99 lifetime*</td><td>~$8/mo · $49.99–59.99/yr</td><td>~$4.99/mo · $59.99 lifetime</td><td>Free</td><td>~$1.99/mo · $14.99 lifetime</td><td>Free</td><td>In-app purchases</td><td>Ads + in-app</td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend"><span><b style="color:var(--ok)">✓</b>Available</span><span><b style="color:var(--ember)">Partial</b>Limited, or planned (Cineham version shown)</span><span><b style="color:var(--faint)">–</b>Not offered</span><span><b style="color:var(--faint)">?</b>Not yet checked by us</span><span>* Proposed Cineham launch pricing, confirmed during beta</span></div>
+  </div>
+</section>
+
+<section class="divider types">
+  <div class="wrap">
+    <span class="kicker">The market</span>
+    <h2 class="h2 display">Three kinds of camera app</h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card"><h3>Quick film-look cameras</h3><p style="margin-top:10px">Dazz Cam, mood.camera, Lapse, NOMO CAM, OldRoll. An instant, opinionated look with few controls.</p></div>
+      <div class="card"><h3>Creative capture + editing</h3><p style="margin-top:10px">Phlow, VSCO Capture, FotorGear, ProCCD. Live looks with some RAW, manual or editing features.</p></div>
+      <div class="card"><h3>Pro video cameras</h3><p style="margin-top:10px">PGYTECH, Blackmagic Camera, mcpro24fps. Deep manual exposure and video workflows.</p></div>
+    </div>
+    <p class="lead" style="margin-top:26px">Cineham combines the first two: an effortless film camera by default, with the pro controls and RAW workflow underneath. It works on iPhone and Android alike, which almost none of the strongest film cameras do.</p>
+  </div>
+</section>
+
+<section class="divider" id="apps">
+  <div class="wrap">
+    <span class="kicker">App by app</span>
+    <h2 class="h2 display">Where each one shines</h2>
+    <div class="filters" role="toolbar" aria-label="Filter apps">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="ios" aria-pressed="false">iPhone</button>
+      <button type="button" data-f="android" aria-pressed="false">Android</button>
+      <button type="button" data-f="video" aria-pressed="false">Video-focused</button>
+    </div>
+    <div class="grid g3" id="comps" style="margin-top:22px">
+      <div class="card comp" data-tags="ios"><h3>Phlow <span class="plat">iPhone</span></h3><p>RAW-first camera with live film looks that syncs edits back to Apple Photos.</p>
+        <dl><dt>Strengths</dt><dd>RAW, live presets, HSL, grain, bloom, HDR grading</dd><dt>Price</dt><dd>Free · ~$8/mo · $49.99–59.99/yr</dd><dt>Signal</dt><dd>~2.6K App Store ratings</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> Android, AI suggestions, film rolls, LUT import</div></div>
+      <div class="card comp" data-tags="ios video"><h3>Lampa <span class="plat">iPhone</span></h3><p>Natural, film-like camera without HDR or AI processing. Finished look out of camera.</p>
+        <dl><dt>Strengths</dt><dd>RAW-based profiles, re-adjust after capture, 4K/60 video</dd><dt>Price</dt><dd>5 captures/day free · ~$4.99/mo · $59.99 lifetime</dd><dt>Signal</dt><dd>~354 ratings</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> Android, a $0.99 Starter plan, rolls, LUTs</div></div>
+      <div class="card comp" data-tags="ios"><h3>VSCO Capture <span class="plat">iPhone</span></h3><p>Free capture app built around real-time looks, handing RAW to the VSCO editor.</p>
+        <dl><dt>Strengths</dt><dd>50+ live presets, manual exposure, grain, bloom, halation</dd><dt>Price</dt><dd>Free</dd><dt>Signal</dt><dd>~226 ratings (Capture)</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> one app instead of two, Android, re-grading without leaving the camera</div></div>
+      <div class="card comp" data-tags="ios"><h3>mood.camera <span class="plat">iPhone</span></h3><p>Deliberately simple point-and-shoot that bakes in film colour, grain and glow.</p>
+        <dl><dt>Strengths</dt><dd>14 emulations, film-like grain, double exposure</dd><dt>Price</dt><dd>7-day trial · ~$1.99/mo · $14.99 lifetime</dd><dt>Signal</dt><dd>~562 ratings</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> live preview, manual controls, RAW, editing, Android</div></div>
+      <div class="card comp" data-tags="ios"><h3>Lapse <span class="plat">iPhone</span></h3><p>Disposable-camera social app: shoot now, see later, collect into recaps.</p>
+        <dl><dt>Strengths</dt><dd>Delayed development, recaps, friends</dd><dt>Price</dt><dd>Free</dd><dt>Signal</dt><dd>~118K ratings</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> real film stocks, manual controls, RAW, Android</div></div>
+      <div class="card comp" data-tags="ios"><h3>Dazz Cam <span class="plat">iPhone/iPad</span></h3><p>Retro camera simulations: VHS, vintage, 3D and novelty effects.</p>
+        <dl><dt>Strengths</dt><dd>Fun looks for photo and video</dd><dt>Price</dt><dd>Free with in-app purchases</dd><dt>Signal</dt><dd>~92 ratings (listing reviewed)</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> serious film emulation, RAW, pro controls</div></div>
+      <div class="card comp" data-tags="ios video"><h3>PGYTECH <span class="plat">iPhone</span></h3><p>Manual camera and editor for production work, with Bluetooth hardware control.</p>
+        <dl><dt>Strengths</dt><dd>ProRAW, 4K/60, ProRes, Log + LUT</dd><dt>Price</dt><dd>Free with in-app purchases</dd><dt>Signal</dt><dd>~44 ratings</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> film stocks for everyone, AI suggestions, Android</div></div>
+      <div class="card comp" data-tags="ios video"><h3>FotorGear <span class="plat">iPhone</span></h3><p>Broad manual toolkit with long-exposure effects and stabilisation.</p>
+        <dl><dt>Strengths</dt><dd>Focus peaking, histogram, 4K/60, Log</dd><dt>Price</dt><dd>Free</dd><dt>Signal</dt><dd>~1.6K ratings</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> a curated film engine, rolls, cross-platform parity</div></div>
+      <div class="card comp" data-tags="android"><h3>ProCCD <span class="plat">Android</span></h3><p>Live retro/CCD looks with an editor. One of the biggest Android film-style apps.</p>
+        <dl><dt>Strengths</dt><dd>Real-time previews, retro video, manual ISO/WB</dd><dt>Price</dt><dd>Free with ads and in-app purchases</dd><dt>Signal</dt><dd>10M+ downloads</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> RAW, cinema-grade stocks, no ads, iPhone</div></div>
+      <div class="card comp" data-tags="android"><h3>OldRoll <span class="plat">Android</span></h3><p>Disposable, film and retro-camcorder looks for beginners.</p>
+        <dl><dt>Strengths</dt><dd>Camera "personas", double exposure, light leaks</dd><dt>Price</dt><dd>Free with ads and in-app purchases</dd><dt>Signal</dt><dd>10M+ downloads</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> pro controls, RAW, re-grading, iPhone</div></div>
+      <div class="card comp" data-tags="android"><h3>NOMO CAM <span class="plat">Android</span></h3><p>Minimal point-and-shoot film camera with collectible camera packs.</p>
+        <dl><dt>Strengths</dt><dd>Low-friction UI, paid camera packs</dd><dt>Price</dt><dd>Free with packs and Pro</dd><dt>Signal</dt><dd>5M+ downloads</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> live preview, manual controls, RAW</div></div>
+      <div class="card comp" data-tags="android ios video"><h3>Blackmagic Camera <span class="plat">Android · iPhone</span></h3><p>Professional video capture with cloud workflow.</p>
+        <dl><dt>Strengths</dt><dd>Frame rate, shutter angle, ISO, cloud recording</dd><dt>Price</dt><dd>Free</dd><dt>Signal</dt><dd>1M+ downloads (Android)</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> stills, film looks, an easy default mode</div></div>
+      <div class="card comp" data-tags="android video"><h3>mcpro24fps <span class="plat">Android</span></h3><p>Specialist paid video camera for experienced shooters.</p>
+        <dl><dt>Strengths</dt><dd>Deep manual video, Log recording</dd><dt>Price</dt><dd>$19.99</dd><dt>Signal</dt><dd>10K+ downloads</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> stills, film stocks, approachable UX</div></div>
+      <div class="card comp" data-tags="android"><h3>Open Camera <span class="plat">Android</span></h3><p>Free, open-source manual camera baseline.</p>
+        <dl><dt>Strengths</dt><dd>Camera2 controls, RAW/DNG, wide device support</dd><dt>Price</dt><dd>Free</dd><dt>Signal</dt><dd>100M+ downloads</dd></dl>
+        <div class="gap"><b>Cineham adds:</b> film looks, AI suggestions, a modern UI</div></div>
+    </div>
+    <p style="color:var(--faint);font-size:12.5px;margin-top:22px">Feature and price details come from each app's public App Store or Google Play listing, as reviewed by the Cineham team in November 2026. Prices are US-store figures and vary by region and over time. App Store rating counts are an engagement signal, not user counts. Google Play figures are install bands. All trademarks belong to their respective owners. Spotted something out of date? Email <a href="mailto:hello@cineham.com" style="color:var(--muted);text-decoration:underline">hello@cineham.com</a>.</p>
+  </div>
+</section>
+
+<section class="divider why">
+  <div class="wrap">
+    <span class="kicker">Why Cineham</span>
+    <h2 class="h2 display">What only Cineham does</h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card"><h3>True parity</h3><p>The same film engine on iPhone and Android. Your look travels with you.</p></div>
+      <div class="card"><h3>AI that reads light</h3><p>Stock suggestions from the scene in front of you, computed privately on your phone.</p></div>
+      <div class="card"><h3>Film rolls + pro tools</h3><p>The fun of disposable film and the depth of a manual camera, in one app.</p></div>
+      <div class="card"><h3>A real second screen</h3><p>Plug in or cast to a monitor and see the finished, graded frame full screen with no app controls. Film looks and a pro monitor in one app.</p></div>
+      <div class="card"><h3>Built for creators</h3><p>LUT import and re-using the look from any Cineham photo today, and a community to share and learn with.</p></div>
+    </div>
+    <div class="center" style="margin-top:48px"><a href="index.html#join" class="btn btn-primary">Join the beta</a> <a href="development.html" class="btn btn-ghost" style="margin-left:8px">See the roadmap</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:320px"><img src="assets/cineham-logo-ondark.svg" alt="Cineham" style="height:28px;width:auto;margin-bottom:14px"><p style="margin:0">Capture Life. Grade Like Cinema.<br>© <span data-year>2026</span> Cineham Labs</p></div>
+    <div class="cols">
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="howto.html">How to</a><a href="index.html#join">Join the beta</a></div>
+      <div><h4>Company</h4><a href="development.html">Roadmap</a><a href="compare.html">Compare</a><a href="features.html">Feature register</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="status.html">Status</a><a href="mailto:hello@cineham.com">hello@cineham.com</a></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f;
+    document.querySelectorAll('#comps .comp').forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
+  }));
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.table-wrap');
+  if (!wrap) return;
+  var hint = document.createElement('p');
+  hint.className = 'scroll-hint';
+  hint.textContent = 'Scroll sideways to see every app →';
+  wrap.insertAdjacentElement('afterend', hint);
+  function check() { hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 2; }
+  check();
+  addEventListener('resize', check);
+})();
+</script>
+</body>
+</html>

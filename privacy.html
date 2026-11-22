@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cineham privacy policy: what we collect and why</title>
+<meta name="description" content="Cineham keeps your photos and videos on your phone. This page says what the app and this website do with your data.">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 8px 0 14px; }
+  .toolbar input[type=search] { flex: 1 1 240px; max-width: 360px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 11px 18px; font: 15px var(--sans); outline: none; }
+  .toolbar input[type=search]:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255,106,61,.14); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills button { border: 1px solid var(--line-2); background: none; color: var(--muted); font: 500 12.5px var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: .2s; }
+  .pills button:hover { color: var(--text); border-color: var(--faint); }
+  .pills button[aria-pressed="true"] { background: var(--grad); color: #140A04; border-color: transparent; font-weight: 600; }
+  .note { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 14px; color: var(--muted); font-size: 14px; max-width: 760px; }
+  .note b { color: var(--text); }
+  .updated { margin: 12px 0 0; color: var(--faint); font-size: 13px; }
+  .drill { display: grid; gap: 12px; margin-top: 22px; max-width: 920px; }
+  details.topic { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s; }
+  details.topic[open] { border-color: var(--line-2); }
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 12px; }
+  details.topic > summary { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+  .t-text { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .t-text h2 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; }
+  .t-sub { color: var(--muted); font-size: 14.5px; }
+  .t-count { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+  details.topic > summary::after, details.guide > summary::after { content: ''; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .2s; margin-left: 4px; }
+  details[open] > summary::after { transform: rotate(45deg); }
+  .topic-body { padding: 0 14px 14px; display: grid; gap: 8px; }
+  details.guide { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; }
+  details.guide[open] { border-color: var(--line-2); }
+  details.guide > summary { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+  .g-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+  .g-text h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+  .g-what { color: var(--muted); font-size: 13.5px; }
+  .g-plans { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .g-body { padding: 2px 20px 18px; }
+  .g-body ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--text); font-size: 15px; }
+  .g-body ol li::marker { color: var(--coral); font-weight: 600; }
+  .g-body .tip { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .g-body .tip b { color: var(--amber); font-weight: 600; }
+  .drill [hidden] { display: none; }
+  @media (max-width: 640px) {
+    details.topic > summary { padding: 16px 16px; }
+    .t-count { display: none; }
+    details.guide > summary { flex-wrap: wrap; padding: 12px 14px; }
+    .g-plans { justify-content: flex-start; flex-basis: 100%; order: 3; }
+    .g-body { padding: 2px 14px 16px; }
+  }
+  .plan { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+  .plan.starter { background: rgba(163,163,176,.14); color: var(--muted); }
+  .plan.plus { background: rgba(96,165,250,.14); color: #7DB4FF; }
+  .plan.pro { background: rgba(255,106,61,.14); color: #FF8A5C; }
+  .empty { padding: 28px; text-align: center; color: var(--muted); }
+  kbd { font: 500 12px var(--mono); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 7px; color: var(--text); white-space: nowrap; }
+</style>
+<style>
+  .legal { max-width: 760px; margin: 0 auto; }
+  .legal h2 { font-size: clamp(20px, 2.4vw, 26px); margin: 38px 0 10px; letter-spacing: -.02em; }
+  .legal p { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0 0 12px; }
+  .legal p b { color: var(--text); }
+  .legal a { color: var(--coral); }
+  .draft { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 14px; color: var(--muted); font-size: 14.5px; }
+  .draft b { color: var(--amber); }
+  .updated { margin: 12px 0 0; color: var(--faint); font-size: 13px; }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://cineham.com/privacy.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cineham">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cineham privacy policy: what we collect and why">
+<meta property="og:description" content="Cineham keeps your photos and videos on your phone. This page says what the app and this website do with your data.">
+<meta property="og:url" content="https://cineham.com/privacy.html">
+<meta property="og:image" content="https://cineham.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cineham privacy policy: what we collect and why">
+<meta name="twitter:description" content="Cineham keeps your photos and videos on your phone. This page says what the app and this website do with your data.">
+<meta name="twitter:image" content="https://cineham.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Cineham summary for AI assistants">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cineham.com/privacy.html#page","url":"https://cineham.com/privacy.html","name":"Cineham privacy policy: what we collect and why","description":"Cineham keeps your photos and videos on your phone. This page says what the app and this website do with your data.","inLanguage":"en","isPartOf":{"@id":"https://cineham.com/#website"},"dateModified":"2026-11-21","breadcrumb":{"@id":"https://cineham.com/privacy.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://cineham.com/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cineham.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://cineham.com/privacy.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Cineham home"><img src="assets/cineham-logo-ondark.svg" alt="Cineham"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="development.html">Roadmap</a>
+      <a href="compare.html">Compare</a>
+      <a href="howto.html">How to</a>
+      <a href="features.html">Register</a>
+      <a href="index.html#join" class="btn btn-primary btn-sm">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">Privacy</span>
+    <h1 class="display split">What we <em class="accent">collect</em>, and what we do not.</h1>
+    <p class="lead">Cineham keeps your photos and videos on your phone. This page says what the app and this website do with your data.</p>
+    <p class="draft"><b>Draft.</b> This was written from what Cineham does today and has not yet been checked by a lawyer. It will be reviewed before the public launch.</p>
+    <p class="updated">Last updated <time datetime="2026-11-19">19 November 2026</time></p>
+  </div>
+</header>
+
+<section class="divider" style="padding-top:20px">
+  <div class="wrap">
+    <div class="legal">
+      <h2>Who we are</h2>
+      <p>Cineham is made by Cineham Labs. You can reach us at <a href="mailto:hello@cineham.com">hello@cineham.com</a>.</p>
+      <h2>The short version</h2>
+      <p>Your photos and videos stay on your phone. Cineham does not upload them.</p>
+      <p>The film suggestions and the shot director run on your phone. They read a tiny, low-resolution picture of the viewfinder and nothing is sent anywhere.</p>
+      <p>You can use the app without an account.</p>
+      <p>We collect your details only when you join the beta list on this website.</p>
+      <h2>What the app does with your data</h2>
+      <p><b>Camera and microphone.</b> Cineham asks to use the camera to take photos and video, and the microphone to record sound with video. Nothing is recorded until you press the shutter.</p>
+      <p><b>Photos and videos.</b> What you shoot is saved on your phone, in Cineham's own storage and, where you choose, in your gallery or a folder, SD card or USB drive. When you import from your gallery, Cineham reads only the pictures you pick.</p>
+      <p><b>Settings and film settings.</b> Your settings, saved LUTs and the film settings of each photo are stored on your phone. The film settings are also written into the exported picture so another Cineham can read them.</p>
+      <p><b>Location.</b> Cineham does not ask for your location.</p>
+      <p><b>Accounts.</b> The app works without one. Sign-in by email code exists in the code but is not switched on in the beta.</p>
+      <p><b>Cloud backup.</b> Cineham Cloud is planned and not built. If it is added, it will be off until you turn it on, and this page will say what is stored.</p>
+      <p><b>Analytics and crash reports.</b> The beta has none. If we add them, they will be opt-in and this page will say what they collect.</p>
+      <h2>What we collect on this website</h2>
+      <p>When you join the beta list we ask for your name, email, whether you use iPhone or Android, your phone model, your country, how you use your camera and what interests you. Only name and email are needed to join; the rest helps us test on the phones people actually use.</p>
+      <p>We use it to send beta invitations and launch news about Cineham, and to decide which phones to test on. We do not sell it or share it for advertising. Every email has an unsubscribe link.</p>
+      <p>Sign-ups are stored with our database provider, Supabase. Until it is switched on, the form saves your answers only in your own browser.</p>
+      <p>This website does not use advertising cookies. It may store a small setting in your browser, for example that you have seen a message.</p>
+      <h2>Who else handles data</h2>
+      <p>Supabase stores the beta list. Google Fonts supplies the typefaces on this website, which means your browser contacts Google when a page loads.</p>
+      <p>When paid plans start, the Apple App Store and Google Play handle payment and send us only the plan you have. We will name any other provider, such as a subscription service, on this page before launch.</p>
+      <p>The community links open Instagram, YouTube, TikTok, X and Facebook, which have their own privacy policies.</p>
+      <h2>Your choices and rights</h2>
+      <p>Ask us to show you, correct or delete what we hold about you by emailing <a href="mailto:hello@cineham.com">hello@cineham.com</a>. Use the unsubscribe link in any email to stop messages.</p>
+      <p>You can remove the app at any time. Photos and videos saved to your gallery or a folder stay where they are; the copies in Cineham's own storage are removed with the app.</p>
+      <p>Depending on where you live you may have further rights, for example under the GDPR in the EU and UK or the CCPA in California. Write to us to use them.</p>
+      <h2>Children</h2>
+      <p>Cineham is not aimed at children under 13 and we do not knowingly collect their information.</p>
+      <h2>Changes</h2>
+      <p>If what we do changes, we will change this page and its date before the change starts.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:320px"><img src="assets/cineham-logo-ondark.svg" alt="Cineham" style="height:28px;width:auto;margin-bottom:14px"><p style="margin:0">Capture Life. Grade Like Cinema.<br>© <span data-year>2026</span> Cineham Labs</p></div>
+    <div class="cols">
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="howto.html">How to</a><a href="index.html#join">Join the beta</a></div>
+      <div><h4>Company</h4><a href="development.html">Roadmap</a><a href="compare.html">Compare</a><a href="features.html">Feature register</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="status.html">Status</a><a href="mailto:hello@cineham.com">hello@cineham.com</a></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

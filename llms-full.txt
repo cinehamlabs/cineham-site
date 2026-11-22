@@ -1,0 +1,481 @@
+# Cineham: full reference
+
+Updated 2026-11-21. Source: https://cineham.com
+
+## What Cineham is
+
+Cineham is a film camera app for iPhone and Android. A film stock (colour, contrast, grain, glow around lights, fade and vignette) is applied live in the viewfinder, and the same engine renders the saved photo, the editor and exports, so what you see is what you keep. The original picture is never changed; the film settings are saved with each photo and can be changed later in Cineham Studio.
+
+## Status, stated plainly
+
+- The app is in beta. The Android app has been tested on an emulator; it has not yet been run on a real phone.
+- The iPhone app is written and compiles but has never been run on an iPhone.
+- During the beta every tester has Pro and there is no way to buy a plan yet. Prices below are proposals.
+- Not built yet (planned for Pro): Cineham Cloud backup and sync, 10-bit video, speed ramps, wind cut, Director view, RAW noise reduction. Not planned soon: true sensor Log and ProRes, 48 MP and higher modes, Astro and multi-focal portrait modes.
+
+## Plans
+
+- Starter, $0.99 a month: 5 film stocks, photo camera with auto exposure and compensation, AI film suggestions, editing in Studio, export up to 12 megapixels, 1 active film roll, HEVC video recording.
+- Plus, $1.99 a month or $12.99 a year, 7-day trial: all 15 film stocks, full manual controls, AE and AF lock, Night, HDR, Burst, Macro, Portrait, Street, Action, CinePan, Astro, Multi-focal portrait and Panorama modes, Slow motion and Cinematic video, interval shooting, the full darkroom, light leaks, borders and date imprint, export up to 24 megapixels, 3 active film rolls, film-graded video up to 1080p.
+- Pro, $3.99 a month, $24.99 a year or $49.99 once, 7-day trial: more than 15 features. Everything in Plus plus 8 more film stocks (signature looks and two flat bases to grade later), Cinema mode, waveform, false colour and focus peaking, a shot director and a storyboard maker, auto-reframe to 16:9, 9:16, 1:1 and 4:5, lens presets, accessory profiles, HyperSteady stabilisation and a microphone meter (Android first), RAW (DNG) capture, import, make and share your own .cube LUTs, time-lapse, hyperlapse and night time-lapse, the second screen, unlimited film rolls, full-resolution export and film-graded video up to 4K.
+- Plan sizes: Starter has 5 features, Plus has 15 and Pro has more than 15.
+
+## The 23 film stocks
+
+Nightfall 800, Dawnlight 400, Prism 100, Graphite 400, Daybook 200, Emberlight 500, Harbor 160, Meadow 100, Duskline 320, Ivory 50, Noir 1600, Sunbleach 200, Neonwave 800, Clay 125, Frost 100, Blockbuster 200, Luxe 100, Reportage 320, Arena 400, Nocturne 1000, Voyage 64, Canvas 200, Vault 400. The first five are in Starter, the first fifteen in Plus and all of them in Pro. Names are Cineham's own and are not copied from any real film.
+
+## How-to guides
+
+### Camera
+
+Take photos, choose film stocks and modes, and use manual controls.
+
+#### Take a photo
+
+Plan: Starter. Shoot with a film stock already applied, so you see the finished picture before you press the shutter.
+
+1. Open Cineham. The camera opens ready to shoot.
+2. Pick a film stock from the row of names above the mode names.
+3. Tap the large white shutter button.
+
+Tip. The saved photo keeps the original picture and the film settings separately, so you can change the stock later in Studio.
+
+#### Change the film stock
+
+Plan: Starter. Switch the colour, grain and glow of the picture. The change shows in the viewfinder straight away.
+
+1. Find the row of names directly above the mode names (Nightfall 800, Dawnlight 400 and so on).
+2. Swipe the row sideways, or tap the arrow at its edge, to see more.
+3. Tap a name. The selected stock has an amber outline.
+
+Tip. Starter has 5 film stocks, Plus has 15 and Pro has all 23. Your own LUTs appear at the end of the row. A suggestion may appear when another stock suits the scene better.
+
+#### Change the mode
+
+Plan: Starter, Plus, Pro. Modes change what the shutter button does: a single photo, a burst, a video, a time-lapse and more.
+
+1. Find the row of mode names under the film stocks. Photo modes are on the left of the thin divider and video modes on the right.
+2. Swipe the row sideways to see more modes, then tap one.
+3. To read what every mode does, tap the grid icon at the right end of the row. Tap a mode in the list to switch to it.
+
+Which plan. Photo and Video: Starter. Night, HDR, Burst, Macro, Portrait, Street, Action, CinePan, Slow motion and Cinematic: Plus. Time-lapse, Hyperlapse and Night time-lapse: Pro. A mode your plan does not include shows a lock and offers the Plans screen. Modes cannot be changed while recording or while a photo is being taken.
+
+#### Use manual controls
+
+Plan: Plus. Set shutter speed, ISO, white balance and focus yourself.
+
+1. Tap the sliders icon at the bottom left of the camera to open the controls panel.
+2. At the top of the panel choose AUTO, S (you choose the shutter speed) or M (you choose shutter and ISO).
+3. Drag a slider, or tap the number beside it and type an exact value such as 1/250 or 5600.
+4. Press and hold a value to put it back to automatic.
+
+Tip. Starter keeps AUTO with exposure compensation (EV). Manual focus appears only on phones that allow it.
+
+#### Lock exposure or focus
+
+Plan: Plus. Hold the brightness or the focus where it is while you reframe.
+
+1. Open the controls panel with the sliders icon at the bottom left.
+2. Tap AE LOCK to hold the current exposure, or AF LOCK to hold the current focus.
+3. Tap the chip again to release it.
+
+Tip. The same panel has white balance presets and, in Settings, zebras that stripe areas about to blow out.
+
+#### Shoot RAW
+
+Plan: Pro. Keep an unprocessed DNG file next to the finished picture.
+
+1. Check the top bar of the camera. If your phone supports RAW, a RAW button is there.
+2. Tap it. It turns amber when RAW is on.
+3. Take photos as usual. Each one saves a DNG as well.
+
+Tip. No RAW button means the phone does not offer RAW to apps. To have RAW on every start, use Settings, Capture RAW.
+
+#### Use the grid, frame guide, histogram and self-timer
+
+Plan: Starter. Composition and exposure helpers for the viewfinder.
+
+1. Tap CINEHAM at the top centre of the camera to open Settings.
+2. Under Viewfinder, choose a Grid, a Frame guide and a Self-timer.
+3. Switch the Histogram on or off with its switch.
+
+Tip. A frame guide dims the area outside the frame so you can compose for it. The saved photo is not cropped by a guide.
+
+#### Shoot at intervals
+
+Plan: Plus. Take a photo every few seconds until you stop.
+
+1. Tap CINEHAM at the top of the camera, then open Settings.
+2. Under Viewfinder, find Interval shooting and choose a gap, or choose Custom and type the seconds.
+3. Choose how long it runs under Stop after.
+4. Back on the camera, press the shutter to start and press it again to stop.
+
+Tip. While an interval is set, every shutter press starts or stops the run. Choose Off in Settings to shoot single photos again.
+
+### Video
+
+Record video, re-grade it with a film stock and export it.
+
+#### Record a video
+
+Plan: Starter. Record video with sound and pause or resume mid-take.
+
+1. In the mode row, tap Video.
+2. Tap the red button to start recording. The timer shows the length.
+3. Use the pause button to pause and resume.
+4. Tap the stop square inside the ring to finish. The clip is saved in Cineham Studio.
+
+Tip. The clip keeps the film stock that was selected when you pressed record. You can change it afterwards in Studio.
+
+#### Give a video a film stock and export it
+
+Plan: Plus, Pro. Re-grade a recorded clip with any film stock. The recording is never changed; you export a graded copy.
+
+1. Open Cineham Studio and tap the video.
+2. Choose a film stock from the row, or one of your LUTs.
+3. Change the Speed or switch on the Widescreen 2.39:1 crop if you want them.
+4. Tap EXPORT and wait for the progress to reach 100%.
+
+Which plan. Starter cannot export a film-graded video. Plus exports up to 1080p, Pro up to 4K, as far as the phone can encode.
+
+#### Record slow motion
+
+Plan: Plus. Record at a high frame rate and play it back slower.
+
+1. In the mode row, tap Slow motion.
+2. Choose 1/2, 1/4 or 1/8 speed.
+3. Tap the red button to record and again to stop.
+4. Change the speed later in Studio with the Speed row.
+
+Tip. Phones with a high-speed camera, usually 120 or 240 frames a second, play back smoothly. Others give a slower, less smooth effect.
+
+#### Record Cinematic video with focus pulls
+
+Plan: Plus. 24 frames a second in a wide 2.39:1 frame, with smooth glides between two focus points.
+
+1. In the mode row, tap Cinematic. A 2.39:1 frame guide appears.
+2. Tap the picture to focus on your first subject, then tap Mark A.
+3. Focus on the second subject, then tap Mark B.
+4. Tap the red button to record.
+5. When you want focus to move, tap 1s, 2s or 4s. Focus glides from A to B in that time.
+
+Tip. Focus pulls need a phone with manual focus. Without it, the panel says so.
+
+#### Record a time-lapse, hyperlapse or night time-lapse
+
+Plan: Pro. Compress minutes or hours into seconds.
+
+1. In the mode row, tap Time-lapse, Hyperlapse or Night time-lapse.
+2. Choose the gap or speed from the chips above the film stock row. Time-lapse: 1, 2, 5 or 10 seconds. Hyperlapse: ×6, ×15 or ×30. Night: 5, 10 or 30 seconds.
+3. Hold the phone steady or rest it on something, tap the red button, and tap again to stop.
+
+Tip. Hyperlapse steadies the picture. Night time-lapse raises the brightness for dark scenes.
+
+### Film rolls
+
+Shoot a fixed number of photos on one stock and wait for them to develop.
+
+#### Load a film roll
+
+Plan: Starter. Shoot a fixed number of photos on one film stock, then wait for them to develop, like real film.
+
+1. Tap the roll icon at the top left of the camera to open Film Rolls.
+2. Tap Load a roll.
+3. Choose the film stock, then 12, 24 or 36 exposures.
+4. Tap Load roll. The camera now shows the stock and how many exposures are left.
+5. Shoot. Every photo takes the roll's stock, whatever the camera was set to.
+
+Tip. Starter can have 1 roll open, Plus 3, Pro as many as you like. Shared rolls are not finished yet.
+
+#### Finish and develop a roll
+
+Plan: Starter. See when your photos will be ready, and finish a roll early.
+
+1. Keep shooting until the last exposure, or open Film Rolls and tap REWIND to finish early.
+2. The roll starts developing. It is ready at the next 9 am that is at least an hour away.
+3. Until then its photos stay hidden in Studio. After it develops they appear.
+
+Example. Finish at 11:30 pm and it is ready at 9 am the next morning. Finish at 8:30 am and it is ready at 9 am the next day.
+
+#### Switch between open rolls
+
+Plan: Plus, Pro. Keep more than one roll going, for example morning, afternoon and night.
+
+1. Open Film Rolls from the roll icon at the top left of the camera.
+2. Tap the roll you want to shoot on. It shows SHOOTING.
+3. Tap REWIND on any roll to finish it.
+
+Tip. If you reach your plan's limit, Load a roll offers the Plans screen.
+
+### LUTs
+
+Import, make, share and use your own colour grades.
+
+#### Open the LUTs screen
+
+Plan: Pro. All your LUTs live in one place.
+
+1. Tap CINEHAM at the top centre of the camera.
+2. In Settings, scroll to More and tap LUTs.
+
+Tip. A LUT is a saved colour grade. It works in any app that reads .cube files.
+
+#### Import a LUT
+
+Plan: Pro. Bring in a .cube file from Resolve, Lightroom, a colourist or a friend.
+
+1. Save the .cube file on your phone.
+2. Open the LUTs screen (Settings, More, LUTs).
+3. Tap Import .cube and choose the file.
+4. It appears under Your LUTs, named after the file, and is added to the end of the film stock row on the camera.
+
+If it is refused. Cineham needs a 3D .cube file (it says LUT_3D_SIZE), up to 65 points and 20 MB. A 1D LUT is not accepted.
+
+#### Make a LUT
+
+Plan: Pro. Turn any film stock, or one of your own LUTs, into a reusable .cube file.
+
+1. Open the LUTs screen and tap Make a LUT.
+2. Under Made from, choose the film stock to turn into a LUT.
+3. Type a name of up to 24 characters.
+4. Choose a size: Small (17 points), Standard (33) or Fine (65). Standard is a good start.
+5. Tap Make LUT. It is saved under Your LUTs.
+
+Good to know. A LUT holds colour only. Grain, glow around lights and the vignette are not saved in it. You can also make one while editing a photo or video: tap the Save this as a LUT icon at the top of the editor.
+
+#### Share a LUT
+
+Plan: Pro. Send one of your LUTs to someone as a .cube file.
+
+1. Open the LUTs screen.
+2. On the LUT, tap the three-dot menu.
+3. Tap Export and share.
+4. Choose an app from the share sheet, such as Messages, Mail or Drive. The file is named after the LUT.
+
+Tip. Anyone with a program that reads .cube files can use it, not only Cineham users.
+
+#### Use a LUT and make it the default
+
+Plan: Pro. Shoot with a LUT, and have the camera open with it.
+
+1. To use it now, tap the LUT on the LUTs screen, or tap its name at the end of the film stock row on the camera.
+2. To open the camera with it every time, tap the three-dot menu on the LUT and choose Set as default.
+3. Then go to Settings, near the top, and choose Default settings instead of Last used settings.
+
+Tip. The defaults, Default film, Mode, Lens, Exposure and Capture RAW, are in the same part of Settings.
+
+#### Copy the film settings from a Cineham photo
+
+Plan: Pro. Every photo saved by Cineham carries the settings it was made with. Add them to your own list.
+
+1. Open the LUTs screen.
+2. Tap From a Cineham photo and choose a photo that was saved from Cineham.
+3. The settings are saved under Your LUTs.
+
+Tip. A photo with no Cineham settings in it, for example a screenshot, is refused with a message.
+
+#### Rename or delete a LUT
+
+Plan: Pro. Keep your list tidy.
+
+1. Open the LUTs screen and tap the three-dot menu on the LUT.
+2. Choose Rename and type 1 to 24 characters, or choose Delete and confirm.
+
+Tip. Two LUTs cannot share a name. If you repeat one, Cineham adds a shade word, for example Teal and Teal Deep. Deleting a LUT does not change photos already saved with it.
+
+### Studio
+
+Edit, finish and export your photos.
+
+#### Edit a photo in Studio
+
+Plan: Starter. Change the film stock or tune the picture after you have shot it. The original is never changed.
+
+1. Tap the wand icon at the top right of the camera to open Cineham Studio.
+2. Tap the photo you want to edit.
+3. Pick a different film stock from the row under the picture, or choose None to see it unedited.
+4. Drag the sliders. Starter has Exposure, Contrast, Saturation and Temperature. Tap a number to type an exact value.
+5. Tap SAVE to save a finished copy to Photos.
+
+Plus. Adds Tint, Fade, Grain, Grain size, Halation, Vignette and LUT strength. Export size. Starter saves up to 12 megapixels, Plus 24, Pro full size.
+
+#### Bring photos and videos from your gallery
+
+Plan: Starter. Edit pictures that were not shot in Cineham.
+
+1. Open Cineham Studio from the wand icon on the camera.
+2. Tap the import icon at the top of Studio.
+3. Choose Import photos or Import a video, then pick from your gallery.
+
+Tip. An empty Studio also shows an Import photos button.
+
+#### Add a light leak, film border or date stamp
+
+Plan: Plus. Finishing touches that make a photo feel like a print.
+
+1. Open a photo in Studio.
+2. In the controls under the picture, choose a Light leak, a Border, or switch on Date imprint.
+3. Tap SAVE.
+
+Automatically. To add them to every new photo, open Settings and use the New photos section.
+
+#### Blur the background (portrait)
+
+Plan: Plus. Soften everything except your subject.
+
+1. Shoot in Portrait mode, or open any photo in Studio.
+2. Switch on Portrait blur.
+3. Tap the picture to move the sharp area, then adjust Blur, Sharp area and Softness.
+4. Tap SAVE.
+
+Tip. The blur is a soft cut-out around a point you choose. It is not a depth measurement from the camera.
+
+### Settings and plans
+
+Choose what the camera opens with and see what your plan includes.
+
+#### Choose what the camera opens with
+
+Plan: Starter. Start every session with your favourite film stock, mode and lens, or pick up where you left off.
+
+1. Tap CINEHAM at the top of the camera to open Settings.
+2. Choose Last used settings to reopen exactly as you left it, or Default settings to use the ones below.
+3. Under it set Default film, Mode, Lens, Exposure and Capture RAW.
+
+Tip. Reset default settings puts them all back to standard.
+
+#### See your plan and what it includes
+
+Plan: Starter, Plus, Pro. Check what you have and what the other plans add.
+
+1. Open Settings from CINEHAM at the top of the camera, then tap Plan. You can also tap the plans icon at the top of Studio.
+2. Read what each plan includes and what it costs.
+
+Beta. Everyone has Pro while the app is in beta, so nothing is locked. Buying a plan is not available yet.
+
+### Pro tools
+
+Cinema mode, exposure tools, the shot director, storyboards, social sizes and more.
+
+#### Turn on Cinema mode
+
+Plan: Pro. See manual controls, histogram, zebras, waveform and focus peaking together while you film.
+
+1. Open Cineham and choose a video mode on the mode strip (Video, Slow motion, Cinematic or a time-lapse).
+2. Tap Cinema mode above the strip. You can also turn it on in Settings (tap CINEHAM at the top), under Cinema mode.
+3. The manual panel opens, and the histogram, zebras, waveform and focus peaking switch on.
+4. Tap Cinema mode: on again to turn it off. Each tool goes back to how it was before.
+
+Tip. Cinema mode needs Pro. Zebras and manual controls also need Plus, which Pro includes.
+
+#### Use the waveform, false colour and focus peaking
+
+Plan: Pro. Check exposure and focus from the sensor picture.
+
+1. Tap CINEHAM at the top to open Settings.
+2. Find Waveform, False colour and Focus peaking and turn on the ones you want.
+3. Waveform: brightness across the picture, left to right, in the bottom-right corner.
+4. False colour: blue is dark, green is a grey card, pink is skin, yellow is bright and red is clipping.
+5. Focus peaking: green outlines show the sharp edges.
+
+Tip. These tools read the small preview picture before the film look is added. They are guides, not measurements.
+
+#### Use the shot director
+
+Plan: Pro. Get framing, lens and movement advice for the scene in front of you.
+
+1. Point the camera at your subject.
+2. Tap the light bulb at the top of the camera screen.
+3. Read the framing, lens and movement advice, and any warnings about blown highlights or dark shadows.
+4. If you have set an accessory profile, its advice appears too.
+
+Tip. The advice comes from the light and colours the camera sees, on your phone. It cannot see faces or objects, so use your own eye too.
+
+#### Make a storyboard
+
+Plan: Pro. Turn an idea into a shot list, b-roll ideas and the order of a short video.
+
+1. Tap CINEHAM at the top to open Settings and tap Storyboard.
+2. Type what the video is about, for example A weekend in Lisbon.
+3. Choose a kind: Short reel, Travel, Interview, Product or Event.
+4. Tap Make the storyboard.
+5. Tap the copy icon at the top to copy it as text.
+
+Tip. The storyboard is a ready-made structure with your words in it. It is a starting point to edit, not a finished plan.
+
+#### Save a photo in social sizes
+
+Plan: Pro. Save one photo as 16:9, 9:16, 1:1 and 4:5 in one go.
+
+1. Open Cineham Studio and tap a photo.
+2. Tap the aspect ratio icon in the top bar.
+3. Cineham saves four copies, one in each shape, to where you chose to save in Settings.
+4. The file names end in 16x9, 9x16, 1x1 and 4x5.
+
+Tip. Each copy is cut from the middle of the photo. The original is never changed.
+
+#### Use lens and zoom presets
+
+Plan: Pro. Jump to .5, 1×, 2×, Tele or 5× with one tap.
+
+1. Open the camera in a photo or video mode.
+2. Find the row of chips above the mode strip.
+3. Tap a chip to switch to that lens or zoom.
+
+Tip. Only the lenses your phone has are listed. 2× and 5× are digital zoom on the main lens, so they lose some detail.
+
+#### Set an accessory profile
+
+Plan: Pro. Tell Cineham about a tripod, gimbal, tele lens or filter.
+
+1. Tap CINEHAM at the top to open Settings.
+2. Under Accessories, tap the gear you are using.
+3. A tripod adds a 3 second self-timer to photos. A tripod or gimbal turns software stabilising off. Every profile adds advice to the shot director.
+
+Tip. Cineham cannot tell what is attached, so you choose. Choose Handheld to go back.
+
+#### Turn on HyperSteady and watch the microphone level
+
+Plan: Pro. Steadier video, and a meter for sound.
+
+1. Tap CINEHAM at the top to open Settings and turn on HyperSteady.
+2. Record a video. The phone uses its video stabilisation in every video mode.
+3. While you record with sound, a level bar shows at the right of the picture. Green is fine, amber is loud and red is too loud.
+
+Tip. HyperSteady and the microphone meter work on Android for now. They are off on a gimbal profile.
+
+#### Grade video later with a flat base
+
+Plan: Pro. Record with a very flat look and grade it yourself.
+
+1. On the film strip choose Canvas 200 (flat) or Vault 400 (very flat, log-style).
+2. Record your video as usual.
+3. Grade it in an editor. To use a Cineham stock on it, use Make a LUT in the LUTs screen and export a .cube file.
+
+Tip. These are graded from the processed picture, so they are not true sensor Log. They give you a flatter picture to work with.
+
+## Frequently asked questions
+
+**When can I use Cineham?**
+
+The closed beta starts in January 2027 on TestFlight (iPhone) and Google Play closed testing (Android). The public launch is planned for 1 March 2027.
+
+**Is it really the same on iPhone and Android?**
+
+Yes. The film engine is a single GPU pipeline shared by both apps, so a stock looks the same on both. Some hardware features depend on your phone: RAW capture and fully manual focus need a phone that exposes them, and we label these "where supported".
+
+**Does Cineham use AI on my photos in the cloud?**
+
+No. Film suggestions run on your phone from a tiny, low-resolution analysis of the viewfinder. Your photos aren't uploaded unless you turn on Cineham Cloud backup, which arrives in v1.1.
+
+**What about video?**
+
+You can record HEVC video with sound and pause or resume mid-take. Live film looks on video arrive in v1.1 (April 2027). Log and ProRes capture for Pro iPhones and supported Android flagships is planned for v2.0.
+
+**What do beta testers need to do?**
+
+Use the app as you normally would, then tell us what works and what doesn't, using the in-app feedback button or a short survey every couple of weeks. Android testers help us meet Google Play's closed-testing requirement, so please keep the app installed during the test.
+
+**How do you use my email?**
+
+Only to send beta invites and launch news about Cineham. We never sell or share it, and every email has an unsubscribe link.

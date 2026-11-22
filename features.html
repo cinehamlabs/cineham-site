@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cineham feature register: what works on Android and iPhone</title>
+<meta name="description" content="Every Cineham feature and exactly where it stands on Android and iPhone: verified, tested, written, partial or planned.">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .sum { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 32px; }
+  @media (max-width: 860px) { .sum { grid-template-columns: repeat(2, 1fr); } }
+  .sum .card { padding: 18px 20px; }
+  .sum b { display: block; font: 700 clamp(30px, 4vw, 44px)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .sum span { color: var(--muted); font-size: 13px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 36px 0 18px; }
+  .toolbar input[type=search] { flex: 1 1 240px; max-width: 360px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 11px 18px; font: 15px var(--sans); outline: none; }
+  .toolbar input[type=search]:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255,106,61,.14); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills button { border: 1px solid var(--line-2); background: none; color: var(--muted); font: 500 12.5px var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: .2s; }
+  .pills button:hover { color: var(--text); border-color: var(--faint); }
+  .pills button[aria-pressed="true"] { background: var(--grad); color: #140A04; border-color: transparent; font-weight: 600; }
+  table.reg td, table.reg th { padding: 14px 16px; }
+  table.reg td.id { font: 500 12px var(--mono); color: var(--faint); white-space: nowrap; }
+  table.reg td.feat b { display: block; font-weight: 600; }
+  table.reg td.feat small { color: var(--muted); font-size: 13px; display: block; margin-top: 4px; max-width: 560px; }
+  table.reg td.feat code { font: 500 11.5px var(--mono); color: var(--faint); }
+  .st { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .st::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .st.verified { background: rgba(74,222,128,.12); color: var(--ok); }
+  .st.tested { background: rgba(96,165,250,.13); color: #7DB4FF; }
+  .st.compiles { background: rgba(167,139,250,.14); color: #B7A2FF; }
+  .st.partial { background: rgba(255,194,71,.13); color: var(--amber); }
+  .st.written { background: rgba(255,106,61,.13); color: #FF8A5C; }
+  .st.planned { background: rgba(163,163,176,.12); color: var(--muted); }
+  .st.na { background: none; color: var(--faint); padding-left: 0; }
+  .st.na::before { display: none; }
+  .legend2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 22px; margin-top: 22px; color: var(--muted); font-size: 13.5px; }
+  .legend2 div { display: flex; gap: 12px; align-items: flex-start; }
+  tr.hide { display: none; }
+  .empty { padding: 28px; text-align: center; color: var(--muted); }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://cineham.com/features.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cineham">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cineham feature register: what works on Android and iPhone">
+<meta property="og:description" content="Every Cineham feature and exactly where it stands on Android and iPhone: verified, tested, written, partial or planned.">
+<meta property="og:url" content="https://cineham.com/features.html">
+<meta property="og:image" content="https://cineham.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cineham feature register: what works on Android and iPhone">
+<meta name="twitter:description" content="Every Cineham feature and exactly where it stands on Android and iPhone: verified, tested, written, partial or planned.">
+<meta name="twitter:image" content="https://cineham.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Cineham summary for AI assistants">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cineham.com/features.html#page","url":"https://cineham.com/features.html","name":"Cineham feature register: what works on Android and iPhone","description":"Every Cineham feature and exactly where it stands on Android and iPhone: verified, tested, written, partial or planned.","inLanguage":"en","isPartOf":{"@id":"https://cineham.com/#website"},"dateModified":"2026-11-21","breadcrumb":{"@id":"https://cineham.com/features.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://cineham.com/features.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cineham.com/"},{"@type":"ListItem","position":2,"name":"Feature register","item":"https://cineham.com/features.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Cineham home"><img src="assets/cineham-logo-ondark.svg" alt="Cineham"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="development.html">Roadmap</a>
+      <a href="compare.html">Compare</a>
+      <a href="features.html" aria-current="page">Register</a>
+      <a href="index.html#join" class="btn btn-primary btn-sm">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">Feature register</span>
+    <h1 class="display split">Every feature, and where it <em class="accent">actually</em> is.</h1>
+    <p class="lead">This page lists what Cineham does, what it will do, and how far each piece has been proven on Android and iPhone. "Compiles" means the code builds in our CI but has not been run on a real device. "Written" means it has not been built or run on that platform. <span id="updated"></span></p>
+    <div class="sum" id="sum" aria-live="polite"></div>
+  </div>
+</header>
+
+<section class="divider" style="padding-top:48px">
+  <div class="wrap">
+    <div class="legend2">
+      <div><span class="st verified">Verified</span><span>Ran on a device or emulator and confirmed.</span></div>
+      <div><span class="st tested">Tested</span><span>Automated tests pass. Not yet seen running on a device.</span></div>
+      <div><span class="st compiles">Compiles</span><span>Builds in CI. Never run on a real device.</span></div>
+      <div><span class="st partial">Partial</span><span>Works in part. The note says what is missing.</span></div>
+      <div><span class="st written">Written</span><span>Code exists. Not compiled or run on this platform.</span></div>
+      <div><span class="st planned">Planned</span><span>Not built yet.</span></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search features" aria-label="Search features">
+      <div class="pills" id="areas" role="toolbar" aria-label="Filter by area"></div>
+    </div>
+    <div class="pills" id="states" role="toolbar" aria-label="Filter by status" style="margin-bottom:20px"></div>
+
+    <div class="table-wrap">
+      <table class="reg">
+        <thead><tr><th scope="col">ID</th><th scope="col">Feature</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No features match.</div>
+    </div>
+    <p style="color:var(--faint);font-size:12.5px;margin-top:20px">Source: <code style="font-family:var(--mono)">apps/website/assets/features-data.js</code>, updated with every change to the app. iPhone builds are compiled on a macOS CI runner; nothing is marked verified on an iPhone until it has run on one.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:320px"><img src="assets/cineham-logo-ondark.svg" alt="Cineham" style="height:28px;width:auto;margin-bottom:14px"><p style="margin:0">Capture Life. Grade Like Cinema.<br>© <span data-year>2026</span> Cineham Labs</p></div>
+    <div class="cols">
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="howto.html">How to</a><a href="index.html#join">Join the beta</a></div>
+      <div><h4>Company</h4><a href="development.html">Roadmap</a><a href="compare.html">Compare</a><a href="features.html">Feature register</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="status.html">Status</a><a href="mailto:hello@cineham.com">hello@cineham.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/features-data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var data = window.CINEHAM_FEATURES || { items: [], updated: '' };
+  var items = data.items;
+  var LABEL = { verified: 'Verified', tested: 'Tested', compiles: 'Compiles', partial: 'Partial', written: 'Written', planned: 'Planned', na: '–' };
+  var ORDER = ['verified', 'tested', 'compiles', 'partial', 'written', 'planned'];
+  var area = 'All', state = 'all', query = '';
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function pill(s) { return el('span', 'st ' + s, LABEL[s] || s); }
+  function platforms(f) { return [f.android, f.ios].concat(f.web ? [f.web] : []); }
+  function best(f) { // best status across platforms, for the summary
+    var order = ORDER, b = 'planned';
+    platforms(f).forEach(function (s) { if (order.indexOf(s) !== -1 && order.indexOf(s) < order.indexOf(b)) b = s; });
+    return b;
+  }
+
+  document.getElementById('updated').textContent = data.updated ? 'Last updated ' + data.updated + '.' : '';
+
+  // Summary: how many features at each best status on any platform.
+  var sum = document.getElementById('sum'), counts = {};
+  items.forEach(function (f) { var b = best(f); counts[b] = (counts[b] || 0) + 1; });
+  var total = el('div', 'card'); total.appendChild(el('b', null, String(items.length))); total.appendChild(el('span', null, 'features in the register')); sum.appendChild(total);
+  ['verified', 'tested', 'compiles', 'partial'].forEach(function (s) {
+    var c = el('div', 'card'); c.appendChild(el('b', null, String(counts[s] || 0))); c.appendChild(el('span', null, LABEL[s].toLowerCase() + (s === 'verified' ? ' on a device' : ' (best platform)'))); sum.appendChild(c);
+  });
+
+  // Filters
+  var areas = ['All'].concat(items.map(function (f) { return f.area; }).filter(function (a, i, arr) { return arr.indexOf(a) === i; }));
+  function buildPills(host, list, getVal, current, set, label) {
+    host.textContent = '';
+    list.forEach(function (v) {
+      var b = el('button', null, label(v)); b.type = 'button'; b.setAttribute('aria-pressed', String(getVal(v) === current()));
+      b.addEventListener('click', function () { set(getVal(v)); render(); });
+      host.appendChild(b);
+    });
+  }
+
+  function render() {
+    buildPills(document.getElementById('areas'), areas, function (v) { return v; }, function () { return area; }, function (v) { area = v; }, function (v) { return v; });
+    buildPills(document.getElementById('states'), ['all'].concat(ORDER), function (v) { return v; }, function () { return state; }, function (v) { state = v; }, function (v) { return v === 'all' ? 'Any status' : LABEL[v]; });
+    var body = document.getElementById('rows'); body.textContent = '';
+    var shown = 0, q = query.trim().toLowerCase();
+    items.forEach(function (f) {
+      var okArea = area === 'All' || f.area === area;
+      var okState = state === 'all' || platforms(f).indexOf(state) !== -1;
+      var okQ = !q || (f.name + ' ' + f.note + ' ' + f.id + ' ' + f.area).toLowerCase().indexOf(q) !== -1;
+      if (!(okArea && okState && okQ)) return;
+      shown++;
+      var tr = el('tr');
+      tr.appendChild(el('td', 'id', f.id));
+      var feat = el('td', 'feat'); feat.appendChild(el('b', null, f.name)); feat.appendChild(el('small', null, f.note));
+      if (f.code) { var c = el('small'); c.appendChild(el('code', null, f.code)); feat.appendChild(c); }
+      tr.appendChild(feat);
+      var a = el('td'); a.appendChild(pill(f.android)); tr.appendChild(a);
+      var i = el('td'); i.appendChild(pill(f.ios)); if (f.web) { var w = el('div'); w.style.marginTop = '8px'; w.appendChild(el('small', null, 'Web: ')); w.appendChild(pill(f.web)); i.appendChild(w); } tr.appendChild(i);
+      body.appendChild(tr);
+    });
+    document.getElementById('empty').hidden = shown !== 0;
+  }
+
+  document.getElementById('q').addEventListener('input', function (e) { query = e.target.value; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

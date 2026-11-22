@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Cineham: LUTs, film stocks, modes and more</title>
+<meta name="description" content="Step-by-step guides for Cineham: change film stocks and modes, make, import and share LUTs, shoot film rolls, edit in Studio and record video.">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 8px 0 14px; }
+  .toolbar input[type=search] { flex: 1 1 240px; max-width: 360px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 999px; padding: 11px 18px; font: 15px var(--sans); outline: none; }
+  .toolbar input[type=search]:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255,106,61,.14); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills button { border: 1px solid var(--line-2); background: none; color: var(--muted); font: 500 12.5px var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: .2s; }
+  .pills button:hover { color: var(--text); border-color: var(--faint); }
+  .pills button[aria-pressed="true"] { background: var(--grad); color: #140A04; border-color: transparent; font-weight: 600; }
+  .note { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 14px; color: var(--muted); font-size: 14px; max-width: 760px; }
+  .note b { color: var(--text); }
+  .updated { margin: 12px 0 0; color: var(--faint); font-size: 13px; }
+  .drill { display: grid; gap: 12px; margin-top: 22px; max-width: 920px; }
+  details.topic { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s; }
+  details.topic[open] { border-color: var(--line-2); }
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 12px; }
+  details.topic > summary { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+  .t-text { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .t-text h2 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; }
+  .t-sub { color: var(--muted); font-size: 14.5px; }
+  .t-count { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+  details.topic > summary::after, details.guide > summary::after { content: ''; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .2s; margin-left: 4px; }
+  details[open] > summary::after { transform: rotate(45deg); }
+  .topic-body { padding: 0 14px 14px; display: grid; gap: 8px; }
+  details.guide { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; }
+  details.guide[open] { border-color: var(--line-2); }
+  details.guide > summary { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+  .g-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+  .g-text h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+  .g-what { color: var(--muted); font-size: 13.5px; }
+  .g-plans { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .g-body { padding: 2px 20px 18px; }
+  .g-body ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--text); font-size: 15px; }
+  .g-body ol li::marker { color: var(--coral); font-weight: 600; }
+  .g-body .tip { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .g-body .tip b { color: var(--amber); font-weight: 600; }
+  .drill [hidden] { display: none; }
+  @media (max-width: 640px) {
+    details.topic > summary { padding: 16px 16px; }
+    .t-count { display: none; }
+    details.guide > summary { flex-wrap: wrap; padding: 12px 14px; }
+    .g-plans { justify-content: flex-start; flex-basis: 100%; order: 3; }
+    .g-body { padding: 2px 14px 16px; }
+  }
+  .plan { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+  .plan.starter { background: rgba(163,163,176,.14); color: var(--muted); }
+  .plan.plus { background: rgba(96,165,250,.14); color: #7DB4FF; }
+  .plan.pro { background: rgba(255,106,61,.14); color: #FF8A5C; }
+  .empty { padding: 28px; text-align: center; color: var(--muted); }
+  kbd { font: 500 12px var(--mono); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 2px 7px; color: var(--text); white-space: nowrap; }
+</style>
+<!-- seo:start -->
+<link rel="canonical" href="https://cineham.com/howto.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cineham">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to use Cineham: LUTs, film stocks, modes and more">
+<meta property="og:description" content="Step-by-step guides for Cineham: change film stocks and modes, make, import and share LUTs, shoot film rolls, edit in Studio and record video.">
+<meta property="og:url" content="https://cineham.com/howto.html">
+<meta property="og:image" content="https://cineham.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to use Cineham: LUTs, film stocks, modes and more">
+<meta name="twitter:description" content="Step-by-step guides for Cineham: change film stocks and modes, make, import and share LUTs, shoot film rolls, edit in Studio and record video.">
+<meta name="twitter:image" content="https://cineham.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Cineham: a film camera app for iPhone and Android">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Cineham summary for AI assistants">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cineham.com/howto.html#page","url":"https://cineham.com/howto.html","name":"How to use Cineham: LUTs, film stocks, modes and more","description":"Step-by-step guides for Cineham: change film stocks and modes, make, import and share LUTs, shoot film rolls, edit in Studio and record video.","inLanguage":"en","isPartOf":{"@id":"https://cineham.com/#website"},"dateModified":"2026-11-21","breadcrumb":{"@id":"https://cineham.com/howto.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://cineham.com/howto.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cineham.com/"},{"@type":"ListItem","position":2,"name":"How to","item":"https://cineham.com/howto.html"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-take-a-photo","name":"Take a photo","description":"Shoot with a film stock already applied, so you see the finished picture before you press the shutter.","step":[{"@type":"HowToStep","position":1,"text":"Open Cineham. The camera opens ready to shoot.","url":"https://cineham.com/howto.html#g-take-a-photo"},{"@type":"HowToStep","position":2,"text":"Pick a film stock from the row of names above the mode names.","url":"https://cineham.com/howto.html#g-take-a-photo"},{"@type":"HowToStep","position":3,"text":"Tap the large white shutter button.","url":"https://cineham.com/howto.html#g-take-a-photo"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-change-the-film-stock","name":"Change the film stock","description":"Switch the colour, grain and glow of the picture. The change shows in the viewfinder straight away.","step":[{"@type":"HowToStep","position":1,"text":"Find the row of names directly above the mode names (Nightfall 800, Dawnlight 400 and so on).","url":"https://cineham.com/howto.html#g-change-the-film-stock"},{"@type":"HowToStep","position":2,"text":"Swipe the row sideways, or tap the arrow at its edge, to see more.","url":"https://cineham.com/howto.html#g-change-the-film-stock"},{"@type":"HowToStep","position":3,"text":"Tap a name. The selected stock has an amber outline.","url":"https://cineham.com/howto.html#g-change-the-film-stock"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-change-the-mode","name":"Change the mode","description":"Modes change what the shutter button does: a single photo, a burst, a video, a time-lapse and more.","step":[{"@type":"HowToStep","position":1,"text":"Find the row of mode names under the film stocks. Photo modes are on the left of the thin divider and video modes on the right.","url":"https://cineham.com/howto.html#g-change-the-mode"},{"@type":"HowToStep","position":2,"text":"Swipe the row sideways to see more modes, then tap one.","url":"https://cineham.com/howto.html#g-change-the-mode"},{"@type":"HowToStep","position":3,"text":"To read what every mode does, tap the grid icon at the right end of the row. Tap a mode in the list to switch to it.","url":"https://cineham.com/howto.html#g-change-the-mode"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-use-manual-controls","name":"Use manual controls","description":"Set shutter speed, ISO, white balance and focus yourself.","step":[{"@type":"HowToStep","position":1,"text":"Tap the sliders icon at the bottom left of the camera to open the controls panel.","url":"https://cineham.com/howto.html#g-use-manual-controls"},{"@type":"HowToStep","position":2,"text":"At the top of the panel choose AUTO, S (you choose the shutter speed) or M (you choose shutter and ISO).","url":"https://cineham.com/howto.html#g-use-manual-controls"},{"@type":"HowToStep","position":3,"text":"Drag a slider, or tap the number beside it and type an exact value such as 1/250 or 5600.","url":"https://cineham.com/howto.html#g-use-manual-controls"},{"@type":"HowToStep","position":4,"text":"Press and hold a value to put it back to automatic.","url":"https://cineham.com/howto.html#g-use-manual-controls"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-lock-exposure-or-focus","name":"Lock exposure or focus","description":"Hold the brightness or the focus where it is while you reframe.","step":[{"@type":"HowToStep","position":1,"text":"Open the controls panel with the sliders icon at the bottom left.","url":"https://cineham.com/howto.html#g-lock-exposure-or-focus"},{"@type":"HowToStep","position":2,"text":"Tap AE LOCK to hold the current exposure, or AF LOCK to hold the current focus.","url":"https://cineham.com/howto.html#g-lock-exposure-or-focus"},{"@type":"HowToStep","position":3,"text":"Tap the chip again to release it.","url":"https://cineham.com/howto.html#g-lock-exposure-or-focus"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-shoot-raw","name":"Shoot RAW","description":"Keep an unprocessed DNG file next to the finished picture.","step":[{"@type":"HowToStep","position":1,"text":"Check the top bar of the camera. If your phone supports RAW, a RAW button is there.","url":"https://cineham.com/howto.html#g-shoot-raw"},{"@type":"HowToStep","position":2,"text":"Tap it. It turns amber when RAW is on.","url":"https://cineham.com/howto.html#g-shoot-raw"},{"@type":"HowToStep","position":3,"text":"Take photos as usual. Each one saves a DNG as well.","url":"https://cineham.com/howto.html#g-shoot-raw"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-use-the-grid-frame-guide-histogram-and-self-timer","name":"Use the grid, frame guide, histogram and self-timer","description":"Composition and exposure helpers for the viewfinder.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top centre of the camera to open Settings.","url":"https://cineham.com/howto.html#g-use-the-grid-frame-guide-histogram-and-self-timer"},{"@type":"HowToStep","position":2,"text":"Under Viewfinder, choose a Grid, a Frame guide and a Self-timer.","url":"https://cineham.com/howto.html#g-use-the-grid-frame-guide-histogram-and-self-timer"},{"@type":"HowToStep","position":3,"text":"Switch the Histogram on or off with its switch.","url":"https://cineham.com/howto.html#g-use-the-grid-frame-guide-histogram-and-self-timer"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-shoot-at-intervals","name":"Shoot at intervals","description":"Take a photo every few seconds until you stop.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top of the camera, then open Settings.","url":"https://cineham.com/howto.html#g-shoot-at-intervals"},{"@type":"HowToStep","position":2,"text":"Under Viewfinder, find Interval shooting and choose a gap, or choose Custom and type the seconds.","url":"https://cineham.com/howto.html#g-shoot-at-intervals"},{"@type":"HowToStep","position":3,"text":"Choose how long it runs under Stop after.","url":"https://cineham.com/howto.html#g-shoot-at-intervals"},{"@type":"HowToStep","position":4,"text":"Back on the camera, press the shutter to start and press it again to stop.","url":"https://cineham.com/howto.html#g-shoot-at-intervals"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-record-a-video","name":"Record a video","description":"Record video with sound and pause or resume mid-take.","step":[{"@type":"HowToStep","position":1,"text":"In the mode row, tap Video.","url":"https://cineham.com/howto.html#g-record-a-video"},{"@type":"HowToStep","position":2,"text":"Tap the red button to start recording. The timer shows the length.","url":"https://cineham.com/howto.html#g-record-a-video"},{"@type":"HowToStep","position":3,"text":"Use the pause button to pause and resume.","url":"https://cineham.com/howto.html#g-record-a-video"},{"@type":"HowToStep","position":4,"text":"Tap the stop square inside the ring to finish. The clip is saved in Cineham Studio.","url":"https://cineham.com/howto.html#g-record-a-video"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-give-a-video-a-film-stock-and-export-it","name":"Give a video a film stock and export it","description":"Re-grade a recorded clip with any film stock. The recording is never changed; you export a graded copy.","step":[{"@type":"HowToStep","position":1,"text":"Open Cineham Studio and tap the video.","url":"https://cineham.com/howto.html#g-give-a-video-a-film-stock-and-export-it"},{"@type":"HowToStep","position":2,"text":"Choose a film stock from the row, or one of your LUTs.","url":"https://cineham.com/howto.html#g-give-a-video-a-film-stock-and-export-it"},{"@type":"HowToStep","position":3,"text":"Change the Speed or switch on the Widescreen 2.39:1 crop if you want them.","url":"https://cineham.com/howto.html#g-give-a-video-a-film-stock-and-export-it"},{"@type":"HowToStep","position":4,"text":"Tap EXPORT and wait for the progress to reach 100%.","url":"https://cineham.com/howto.html#g-give-a-video-a-film-stock-and-export-it"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-record-slow-motion","name":"Record slow motion","description":"Record at a high frame rate and play it back slower.","step":[{"@type":"HowToStep","position":1,"text":"In the mode row, tap Slow motion.","url":"https://cineham.com/howto.html#g-record-slow-motion"},{"@type":"HowToStep","position":2,"text":"Choose 1/2, 1/4 or 1/8 speed.","url":"https://cineham.com/howto.html#g-record-slow-motion"},{"@type":"HowToStep","position":3,"text":"Tap the red button to record and again to stop.","url":"https://cineham.com/howto.html#g-record-slow-motion"},{"@type":"HowToStep","position":4,"text":"Change the speed later in Studio with the Speed row.","url":"https://cineham.com/howto.html#g-record-slow-motion"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-record-cinematic-video-with-focus-pulls","name":"Record Cinematic video with focus pulls","description":"24 frames a second in a wide 2.39:1 frame, with smooth glides between two focus points.","step":[{"@type":"HowToStep","position":1,"text":"In the mode row, tap Cinematic. A 2.39:1 frame guide appears.","url":"https://cineham.com/howto.html#g-record-cinematic-video-with-focus-pulls"},{"@type":"HowToStep","position":2,"text":"Tap the picture to focus on your first subject, then tap Mark A.","url":"https://cineham.com/howto.html#g-record-cinematic-video-with-focus-pulls"},{"@type":"HowToStep","position":3,"text":"Focus on the second subject, then tap Mark B.","url":"https://cineham.com/howto.html#g-record-cinematic-video-with-focus-pulls"},{"@type":"HowToStep","position":4,"text":"Tap the red button to record.","url":"https://cineham.com/howto.html#g-record-cinematic-video-with-focus-pulls"},{"@type":"HowToStep","position":5,"text":"When you want focus to move, tap 1s, 2s or 4s. Focus glides from A to B in that time.","url":"https://cineham.com/howto.html#g-record-cinematic-video-with-focus-pulls"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-record-a-time-lapse-hyperlapse-or-night-time-lapse","name":"Record a time-lapse, hyperlapse or night time-lapse","description":"Compress minutes or hours into seconds.","step":[{"@type":"HowToStep","position":1,"text":"In the mode row, tap Time-lapse, Hyperlapse or Night time-lapse.","url":"https://cineham.com/howto.html#g-record-a-time-lapse-hyperlapse-or-night-time-lapse"},{"@type":"HowToStep","position":2,"text":"Choose the gap or speed from the chips above the film stock row. Time-lapse: 1, 2, 5 or 10 seconds. Hyperlapse: ×6, ×15 or ×30. Night: 5, 10 or 30 seconds.","url":"https://cineham.com/howto.html#g-record-a-time-lapse-hyperlapse-or-night-time-lapse"},{"@type":"HowToStep","position":3,"text":"Hold the phone steady or rest it on something, tap the red button, and tap again to stop.","url":"https://cineham.com/howto.html#g-record-a-time-lapse-hyperlapse-or-night-time-lapse"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-load-a-film-roll","name":"Load a film roll","description":"Shoot a fixed number of photos on one film stock, then wait for them to develop, like real film.","step":[{"@type":"HowToStep","position":1,"text":"Tap the roll icon at the top left of the camera to open Film Rolls.","url":"https://cineham.com/howto.html#g-load-a-film-roll"},{"@type":"HowToStep","position":2,"text":"Tap Load a roll.","url":"https://cineham.com/howto.html#g-load-a-film-roll"},{"@type":"HowToStep","position":3,"text":"Choose the film stock, then 12, 24 or 36 exposures.","url":"https://cineham.com/howto.html#g-load-a-film-roll"},{"@type":"HowToStep","position":4,"text":"Tap Load roll. The camera now shows the stock and how many exposures are left.","url":"https://cineham.com/howto.html#g-load-a-film-roll"},{"@type":"HowToStep","position":5,"text":"Shoot. Every photo takes the roll's stock, whatever the camera was set to.","url":"https://cineham.com/howto.html#g-load-a-film-roll"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-finish-and-develop-a-roll","name":"Finish and develop a roll","description":"See when your photos will be ready, and finish a roll early.","step":[{"@type":"HowToStep","position":1,"text":"Keep shooting until the last exposure, or open Film Rolls and tap REWIND to finish early.","url":"https://cineham.com/howto.html#g-finish-and-develop-a-roll"},{"@type":"HowToStep","position":2,"text":"The roll starts developing. It is ready at the next 9 am that is at least an hour away.","url":"https://cineham.com/howto.html#g-finish-and-develop-a-roll"},{"@type":"HowToStep","position":3,"text":"Until then its photos stay hidden in Studio. After it develops they appear.","url":"https://cineham.com/howto.html#g-finish-and-develop-a-roll"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-switch-between-open-rolls","name":"Switch between open rolls","description":"Keep more than one roll going, for example morning, afternoon and night.","step":[{"@type":"HowToStep","position":1,"text":"Open Film Rolls from the roll icon at the top left of the camera.","url":"https://cineham.com/howto.html#g-switch-between-open-rolls"},{"@type":"HowToStep","position":2,"text":"Tap the roll you want to shoot on. It shows SHOOTING.","url":"https://cineham.com/howto.html#g-switch-between-open-rolls"},{"@type":"HowToStep","position":3,"text":"Tap REWIND on any roll to finish it.","url":"https://cineham.com/howto.html#g-switch-between-open-rolls"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-open-the-luts-screen","name":"Open the LUTs screen","description":"All your LUTs live in one place.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top centre of the camera.","url":"https://cineham.com/howto.html#g-open-the-luts-screen"},{"@type":"HowToStep","position":2,"text":"In Settings, scroll to More and tap LUTs.","url":"https://cineham.com/howto.html#g-open-the-luts-screen"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-import-a-lut","name":"Import a LUT","description":"Bring in a .cube file from Resolve, Lightroom, a colourist or a friend.","step":[{"@type":"HowToStep","position":1,"text":"Save the .cube file on your phone.","url":"https://cineham.com/howto.html#g-import-a-lut"},{"@type":"HowToStep","position":2,"text":"Open the LUTs screen (Settings, More, LUTs).","url":"https://cineham.com/howto.html#g-import-a-lut"},{"@type":"HowToStep","position":3,"text":"Tap Import .cube and choose the file.","url":"https://cineham.com/howto.html#g-import-a-lut"},{"@type":"HowToStep","position":4,"text":"It appears under Your LUTs, named after the file, and is added to the end of the film stock row on the camera.","url":"https://cineham.com/howto.html#g-import-a-lut"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-make-a-lut","name":"Make a LUT","description":"Turn any film stock, or one of your own LUTs, into a reusable .cube file.","step":[{"@type":"HowToStep","position":1,"text":"Open the LUTs screen and tap Make a LUT.","url":"https://cineham.com/howto.html#g-make-a-lut"},{"@type":"HowToStep","position":2,"text":"Under Made from, choose the film stock to turn into a LUT.","url":"https://cineham.com/howto.html#g-make-a-lut"},{"@type":"HowToStep","position":3,"text":"Type a name of up to 24 characters.","url":"https://cineham.com/howto.html#g-make-a-lut"},{"@type":"HowToStep","position":4,"text":"Choose a size: Small (17 points), Standard (33) or Fine (65). Standard is a good start.","url":"https://cineham.com/howto.html#g-make-a-lut"},{"@type":"HowToStep","position":5,"text":"Tap Make LUT. It is saved under Your LUTs.","url":"https://cineham.com/howto.html#g-make-a-lut"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-share-a-lut","name":"Share a LUT","description":"Send one of your LUTs to someone as a .cube file.","step":[{"@type":"HowToStep","position":1,"text":"Open the LUTs screen.","url":"https://cineham.com/howto.html#g-share-a-lut"},{"@type":"HowToStep","position":2,"text":"On the LUT, tap the three-dot menu.","url":"https://cineham.com/howto.html#g-share-a-lut"},{"@type":"HowToStep","position":3,"text":"Tap Export and share.","url":"https://cineham.com/howto.html#g-share-a-lut"},{"@type":"HowToStep","position":4,"text":"Choose an app from the share sheet, such as Messages, Mail or Drive. The file is named after the LUT.","url":"https://cineham.com/howto.html#g-share-a-lut"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-use-a-lut-and-make-it-the-default","name":"Use a LUT and make it the default","description":"Shoot with a LUT, and have the camera open with it.","step":[{"@type":"HowToStep","position":1,"text":"To use it now, tap the LUT on the LUTs screen, or tap its name at the end of the film stock row on the camera.","url":"https://cineham.com/howto.html#g-use-a-lut-and-make-it-the-default"},{"@type":"HowToStep","position":2,"text":"To open the camera with it every time, tap the three-dot menu on the LUT and choose Set as default.","url":"https://cineham.com/howto.html#g-use-a-lut-and-make-it-the-default"},{"@type":"HowToStep","position":3,"text":"Then go to Settings, near the top, and choose Default settings instead of Last used settings.","url":"https://cineham.com/howto.html#g-use-a-lut-and-make-it-the-default"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-copy-the-film-settings-from-a-cineham-photo","name":"Copy the film settings from a Cineham photo","description":"Every photo saved by Cineham carries the settings it was made with. Add them to your own list.","step":[{"@type":"HowToStep","position":1,"text":"Open the LUTs screen.","url":"https://cineham.com/howto.html#g-copy-the-film-settings-from-a-cineham-photo"},{"@type":"HowToStep","position":2,"text":"Tap From a Cineham photo and choose a photo that was saved from Cineham.","url":"https://cineham.com/howto.html#g-copy-the-film-settings-from-a-cineham-photo"},{"@type":"HowToStep","position":3,"text":"The settings are saved under Your LUTs.","url":"https://cineham.com/howto.html#g-copy-the-film-settings-from-a-cineham-photo"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-rename-or-delete-a-lut","name":"Rename or delete a LUT","description":"Keep your list tidy.","step":[{"@type":"HowToStep","position":1,"text":"Open the LUTs screen and tap the three-dot menu on the LUT.","url":"https://cineham.com/howto.html#g-rename-or-delete-a-lut"},{"@type":"HowToStep","position":2,"text":"Choose Rename and type 1 to 24 characters, or choose Delete and confirm.","url":"https://cineham.com/howto.html#g-rename-or-delete-a-lut"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-edit-a-photo-in-studio","name":"Edit a photo in Studio","description":"Change the film stock or tune the picture after you have shot it. The original is never changed.","step":[{"@type":"HowToStep","position":1,"text":"Tap the wand icon at the top right of the camera to open Cineham Studio.","url":"https://cineham.com/howto.html#g-edit-a-photo-in-studio"},{"@type":"HowToStep","position":2,"text":"Tap the photo you want to edit.","url":"https://cineham.com/howto.html#g-edit-a-photo-in-studio"},{"@type":"HowToStep","position":3,"text":"Pick a different film stock from the row under the picture, or choose None to see it unedited.","url":"https://cineham.com/howto.html#g-edit-a-photo-in-studio"},{"@type":"HowToStep","position":4,"text":"Drag the sliders. Starter has Exposure, Contrast, Saturation and Temperature. Tap a number to type an exact value.","url":"https://cineham.com/howto.html#g-edit-a-photo-in-studio"},{"@type":"HowToStep","position":5,"text":"Tap SAVE to save a finished copy to Photos.","url":"https://cineham.com/howto.html#g-edit-a-photo-in-studio"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-bring-photos-and-videos-from-your-gallery","name":"Bring photos and videos from your gallery","description":"Edit pictures that were not shot in Cineham.","step":[{"@type":"HowToStep","position":1,"text":"Open Cineham Studio from the wand icon on the camera.","url":"https://cineham.com/howto.html#g-bring-photos-and-videos-from-your-gallery"},{"@type":"HowToStep","position":2,"text":"Tap the import icon at the top of Studio.","url":"https://cineham.com/howto.html#g-bring-photos-and-videos-from-your-gallery"},{"@type":"HowToStep","position":3,"text":"Choose Import photos or Import a video, then pick from your gallery.","url":"https://cineham.com/howto.html#g-bring-photos-and-videos-from-your-gallery"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-add-a-light-leak-film-border-or-date-stamp","name":"Add a light leak, film border or date stamp","description":"Finishing touches that make a photo feel like a print.","step":[{"@type":"HowToStep","position":1,"text":"Open a photo in Studio.","url":"https://cineham.com/howto.html#g-add-a-light-leak-film-border-or-date-stamp"},{"@type":"HowToStep","position":2,"text":"In the controls under the picture, choose a Light leak, a Border, or switch on Date imprint.","url":"https://cineham.com/howto.html#g-add-a-light-leak-film-border-or-date-stamp"},{"@type":"HowToStep","position":3,"text":"Tap SAVE.","url":"https://cineham.com/howto.html#g-add-a-light-leak-film-border-or-date-stamp"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-blur-the-background-portrait","name":"Blur the background (portrait)","description":"Soften everything except your subject.","step":[{"@type":"HowToStep","position":1,"text":"Shoot in Portrait mode, or open any photo in Studio.","url":"https://cineham.com/howto.html#g-blur-the-background-portrait"},{"@type":"HowToStep","position":2,"text":"Switch on Portrait blur.","url":"https://cineham.com/howto.html#g-blur-the-background-portrait"},{"@type":"HowToStep","position":3,"text":"Tap the picture to move the sharp area, then adjust Blur, Sharp area and Softness.","url":"https://cineham.com/howto.html#g-blur-the-background-portrait"},{"@type":"HowToStep","position":4,"text":"Tap SAVE.","url":"https://cineham.com/howto.html#g-blur-the-background-portrait"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-choose-what-the-camera-opens-with","name":"Choose what the camera opens with","description":"Start every session with your favourite film stock, mode and lens, or pick up where you left off.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top of the camera to open Settings.","url":"https://cineham.com/howto.html#g-choose-what-the-camera-opens-with"},{"@type":"HowToStep","position":2,"text":"Choose Last used settings to reopen exactly as you left it, or Default settings to use the ones below.","url":"https://cineham.com/howto.html#g-choose-what-the-camera-opens-with"},{"@type":"HowToStep","position":3,"text":"Under it set Default film, Mode, Lens, Exposure and Capture RAW.","url":"https://cineham.com/howto.html#g-choose-what-the-camera-opens-with"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-see-your-plan-and-what-it-includes","name":"See your plan and what it includes","description":"Check what you have and what the other plans add.","step":[{"@type":"HowToStep","position":1,"text":"Open Settings from CINEHAM at the top of the camera, then tap Plan. You can also tap the plans icon at the top of Studio.","url":"https://cineham.com/howto.html#g-see-your-plan-and-what-it-includes"},{"@type":"HowToStep","position":2,"text":"Read what each plan includes and what it costs.","url":"https://cineham.com/howto.html#g-see-your-plan-and-what-it-includes"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-turn-on-cinema-mode","name":"Turn on Cinema mode","description":"See manual controls, histogram, zebras, waveform and focus peaking together while you film.","step":[{"@type":"HowToStep","position":1,"text":"Open Cineham and choose a video mode on the mode strip (Video, Slow motion, Cinematic or a time-lapse).","url":"https://cineham.com/howto.html#g-turn-on-cinema-mode"},{"@type":"HowToStep","position":2,"text":"Tap Cinema mode above the strip. You can also turn it on in Settings (tap CINEHAM at the top), under Cinema mode.","url":"https://cineham.com/howto.html#g-turn-on-cinema-mode"},{"@type":"HowToStep","position":3,"text":"The manual panel opens, and the histogram, zebras, waveform and focus peaking switch on.","url":"https://cineham.com/howto.html#g-turn-on-cinema-mode"},{"@type":"HowToStep","position":4,"text":"Tap Cinema mode: on again to turn it off. Each tool goes back to how it was before.","url":"https://cineham.com/howto.html#g-turn-on-cinema-mode"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-use-the-waveform-false-colour-and-focus-peaking","name":"Use the waveform, false colour and focus peaking","description":"Check exposure and focus from the sensor picture.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top to open Settings.","url":"https://cineham.com/howto.html#g-use-the-waveform-false-colour-and-focus-peaking"},{"@type":"HowToStep","position":2,"text":"Find Waveform, False colour and Focus peaking and turn on the ones you want.","url":"https://cineham.com/howto.html#g-use-the-waveform-false-colour-and-focus-peaking"},{"@type":"HowToStep","position":3,"text":"Waveform: brightness across the picture, left to right, in the bottom-right corner.","url":"https://cineham.com/howto.html#g-use-the-waveform-false-colour-and-focus-peaking"},{"@type":"HowToStep","position":4,"text":"False colour: blue is dark, green is a grey card, pink is skin, yellow is bright and red is clipping.","url":"https://cineham.com/howto.html#g-use-the-waveform-false-colour-and-focus-peaking"},{"@type":"HowToStep","position":5,"text":"Focus peaking: green outlines show the sharp edges.","url":"https://cineham.com/howto.html#g-use-the-waveform-false-colour-and-focus-peaking"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-use-the-shot-director","name":"Use the shot director","description":"Get framing, lens and movement advice for the scene in front of you.","step":[{"@type":"HowToStep","position":1,"text":"Point the camera at your subject.","url":"https://cineham.com/howto.html#g-use-the-shot-director"},{"@type":"HowToStep","position":2,"text":"Tap the light bulb at the top of the camera screen.","url":"https://cineham.com/howto.html#g-use-the-shot-director"},{"@type":"HowToStep","position":3,"text":"Read the framing, lens and movement advice, and any warnings about blown highlights or dark shadows.","url":"https://cineham.com/howto.html#g-use-the-shot-director"},{"@type":"HowToStep","position":4,"text":"If you have set an accessory profile, its advice appears too.","url":"https://cineham.com/howto.html#g-use-the-shot-director"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-make-a-storyboard","name":"Make a storyboard","description":"Turn an idea into a shot list, b-roll ideas and the order of a short video.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top to open Settings and tap Storyboard.","url":"https://cineham.com/howto.html#g-make-a-storyboard"},{"@type":"HowToStep","position":2,"text":"Type what the video is about, for example A weekend in Lisbon.","url":"https://cineham.com/howto.html#g-make-a-storyboard"},{"@type":"HowToStep","position":3,"text":"Choose a kind: Short reel, Travel, Interview, Product or Event.","url":"https://cineham.com/howto.html#g-make-a-storyboard"},{"@type":"HowToStep","position":4,"text":"Tap Make the storyboard.","url":"https://cineham.com/howto.html#g-make-a-storyboard"},{"@type":"HowToStep","position":5,"text":"Tap the copy icon at the top to copy it as text.","url":"https://cineham.com/howto.html#g-make-a-storyboard"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-save-a-photo-in-social-sizes","name":"Save a photo in social sizes","description":"Save one photo as 16:9, 9:16, 1:1 and 4:5 in one go.","step":[{"@type":"HowToStep","position":1,"text":"Open Cineham Studio and tap a photo.","url":"https://cineham.com/howto.html#g-save-a-photo-in-social-sizes"},{"@type":"HowToStep","position":2,"text":"Tap the aspect ratio icon in the top bar.","url":"https://cineham.com/howto.html#g-save-a-photo-in-social-sizes"},{"@type":"HowToStep","position":3,"text":"Cineham saves four copies, one in each shape, to where you chose to save in Settings.","url":"https://cineham.com/howto.html#g-save-a-photo-in-social-sizes"},{"@type":"HowToStep","position":4,"text":"The file names end in 16x9, 9x16, 1x1 and 4x5.","url":"https://cineham.com/howto.html#g-save-a-photo-in-social-sizes"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-use-lens-and-zoom-presets","name":"Use lens and zoom presets","description":"Jump to .5, 1×, 2×, Tele or 5× with one tap.","step":[{"@type":"HowToStep","position":1,"text":"Open the camera in a photo or video mode.","url":"https://cineham.com/howto.html#g-use-lens-and-zoom-presets"},{"@type":"HowToStep","position":2,"text":"Find the row of chips above the mode strip.","url":"https://cineham.com/howto.html#g-use-lens-and-zoom-presets"},{"@type":"HowToStep","position":3,"text":"Tap a chip to switch to that lens or zoom.","url":"https://cineham.com/howto.html#g-use-lens-and-zoom-presets"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-set-an-accessory-profile","name":"Set an accessory profile","description":"Tell Cineham about a tripod, gimbal, tele lens or filter.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top to open Settings.","url":"https://cineham.com/howto.html#g-set-an-accessory-profile"},{"@type":"HowToStep","position":2,"text":"Under Accessories, tap the gear you are using.","url":"https://cineham.com/howto.html#g-set-an-accessory-profile"},{"@type":"HowToStep","position":3,"text":"A tripod adds a 3 second self-timer to photos. A tripod or gimbal turns software stabilising off. Every profile adds advice to the shot director.","url":"https://cineham.com/howto.html#g-set-an-accessory-profile"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-turn-on-hypersteady-and-watch-the-microphone-level","name":"Turn on HyperSteady and watch the microphone level","description":"Steadier video, and a meter for sound.","step":[{"@type":"HowToStep","position":1,"text":"Tap CINEHAM at the top to open Settings and turn on HyperSteady.","url":"https://cineham.com/howto.html#g-turn-on-hypersteady-and-watch-the-microphone-level"},{"@type":"HowToStep","position":2,"text":"Record a video. The phone uses its video stabilisation in every video mode.","url":"https://cineham.com/howto.html#g-turn-on-hypersteady-and-watch-the-microphone-level"},{"@type":"HowToStep","position":3,"text":"While you record with sound, a level bar shows at the right of the picture. Green is fine, amber is loud and red is too loud.","url":"https://cineham.com/howto.html#g-turn-on-hypersteady-and-watch-the-microphone-level"}]},{"@type":"HowTo","@id":"https://cineham.com/howto.html#g-grade-video-later-with-a-flat-base","name":"Grade video later with a flat base","description":"Record with a very flat look and grade it yourself.","step":[{"@type":"HowToStep","position":1,"text":"On the film strip choose Canvas 200 (flat) or Vault 400 (very flat, log-style).","url":"https://cineham.com/howto.html#g-grade-video-later-with-a-flat-base"},{"@type":"HowToStep","position":2,"text":"Record your video as usual.","url":"https://cineham.com/howto.html#g-grade-video-later-with-a-flat-base"},{"@type":"HowToStep","position":3,"text":"Grade it in an editor. To use a Cineham stock on it, use Make a LUT in the LUTs screen and export a .cube file.","url":"https://cineham.com/howto.html#g-grade-video-later-with-a-flat-base"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Cineham home"><img src="assets/cineham-logo-ondark.svg" alt="Cineham"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="development.html">Roadmap</a>
+      <a href="compare.html">Compare</a>
+      <a href="howto.html" aria-current="page">How to</a>
+      <a href="features.html">Register</a>
+      <a href="index.html#join" class="btn btn-primary btn-sm">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">How to</span>
+    <h1 class="display split">Do it in a few <em class="accent">taps</em>.</h1>
+    <p class="lead">Step-by-step guides for everything in Cineham: choosing film stocks and modes, making, importing and sharing LUTs, shooting film rolls, editing in Studio and recording video.</p>
+    <p class="note"><b>Good to know.</b> The steps match the current Android beta. Cineham for iPhone uses the same screens, but it has not been run on an iPhone yet. Each guide shows the plan it needs. During the beta every tester has Pro, so nothing is locked yet.</p>
+    <p class="updated">Last updated <time datetime="2026-11-21">21 November 2026</time></p>
+  </div>
+</header>
+
+<section class="divider" style="padding-top:40px">
+  <div class="wrap">
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search the guides, for example LUT or timer" aria-label="Search the guides">
+      <div class="pills" role="group" aria-label="Open or close all topics">
+        <button type="button" id="open-all">Open all</button>
+        <button type="button" id="close-all">Close all</button>
+      </div>
+    </div>
+
+<div class="drill" id="drill">
+  <details class="topic" id="t-camera">
+    <summary><span class="t-text"><h2>Camera</h2><span class="t-sub">Take photos, choose film stocks and modes, and use manual controls.</span></span><span class="t-count">8 guides</span></summary>
+    <div class="topic-body">
+      <details class="guide" id="g-take-a-photo" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Take a photo</h3><span class="g-what">Shoot with a film stock already applied, so you see the finished picture before you press the shutter.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open Cineham. The camera opens ready to shoot.</li>
+          <li>Pick a film stock from the row of names above the mode names.</li>
+          <li>Tap the large white shutter button.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> The saved photo keeps the original picture and the film settings separately, so you can change the stock later in Studio.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-change-the-film-stock" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Change the film stock</h3><span class="g-what">Switch the colour, grain and glow of the picture. The change shows in the viewfinder straight away.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Find the row of names directly above the mode names (Nightfall 800, Dawnlight 400 and so on).</li>
+          <li>Swipe the row sideways, or tap the arrow at its edge, to see more.</li>
+          <li>Tap a name. The selected stock has an amber outline.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Starter has 5 film stocks, Plus has 15 and Pro has all 23. Your own LUTs appear at the end of the row. A suggestion may appear when another stock suits the scene better.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-change-the-mode" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Change the mode</h3><span class="g-what">Modes change what the shutter button does: a single photo, a burst, a video, a time-lapse and more.</span></span><span class="g-plans"><span class="plan starter">Starter</span><span class="plan plus">Plus</span><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Find the row of mode names under the film stocks. Photo modes are on the left of the thin divider and video modes on the right.</li>
+          <li>Swipe the row sideways to see more modes, then tap one.</li>
+          <li>To read what every mode does, tap the grid icon at the right end of the row. Tap a mode in the list to switch to it.</li>
+        
+          </ol>
+          <p class="tip"><b>Which plan.</b> Photo and Video: Starter. Night, HDR, Burst, Macro, Portrait, Street, Action, CinePan, Slow motion and Cinematic: Plus. Time-lapse, Hyperlapse and Night time-lapse: Pro. A mode your plan does not include shows a lock and offers the Plans screen. Modes cannot be changed while recording or while a photo is being taken.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-use-manual-controls" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Use manual controls</h3><span class="g-what">Set shutter speed, ISO, white balance and focus yourself.</span></span><span class="g-plans"><span class="plan plus">Plus</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Tap the sliders icon at the bottom left of the camera to open the controls panel.</li>
+          <li>At the top of the panel choose <kbd>AUTO</kbd>, <kbd>S</kbd> (you choose the shutter speed) or <kbd>M</kbd> (you choose shutter and ISO).</li>
+          <li>Drag a slider, or tap the number beside it and type an exact value such as 1/250 or 5600.</li>
+          <li>Press and hold a value to put it back to automatic.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Starter keeps AUTO with exposure compensation (EV). Manual focus appears only on phones that allow it.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-lock-exposure-or-focus" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Lock exposure or focus</h3><span class="g-what">Hold the brightness or the focus where it is while you reframe.</span></span><span class="g-plans"><span class="plan plus">Plus</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open the controls panel with the sliders icon at the bottom left.</li>
+          <li>Tap <kbd>AE LOCK</kbd> to hold the current exposure, or <kbd>AF LOCK</kbd> to hold the current focus.</li>
+          <li>Tap the chip again to release it.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> The same panel has white balance presets and, in Settings, zebras that stripe areas about to blow out.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-shoot-raw" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Shoot RAW</h3><span class="g-what">Keep an unprocessed DNG file next to the finished picture.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Check the top bar of the camera. If your phone supports RAW, a <kbd>RAW</kbd> button is there.</li>
+          <li>Tap it. It turns amber when RAW is on.</li>
+          <li>Take photos as usual. Each one saves a DNG as well.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> No RAW button means the phone does not offer RAW to apps. To have RAW on every start, use Settings, Capture RAW.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-use-the-grid-frame-guide-histogram-and-self-timer" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Use the grid, frame guide, histogram and self-timer</h3><span class="g-what">Composition and exposure helpers for the viewfinder.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Tap <kbd>CINEHAM</kbd> at the top centre of the camera to open Settings.</li>
+          <li>Under Viewfinder, choose a Grid, a Frame guide and a Self-timer.</li>
+          <li>Switch the Histogram on or off with its switch.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> A frame guide dims the area outside the frame so you can compose for it. The saved photo is not cropped by a guide.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-shoot-at-intervals" data-topic="t-camera">
+        <summary><span class="g-text"><h3>Shoot at intervals</h3><span class="g-what">Take a photo every few seconds until you stop.</span></span><span class="g-plans"><span class="plan plus">Plus</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Tap <kbd>CINEHAM</kbd> at the top of the camera, then open Settings.</li>
+          <li>Under Viewfinder, find Interval shooting and choose a gap, or choose Custom and type the seconds.</li>
+          <li>Choose how long it runs under Stop after.</li>
+          <li>Back on the camera, press the shutter to start and press it again to stop.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> While an interval is set, every shutter press starts or stops the run. Choose Off in Settings to shoot single photos again.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="topic" id="t-video">
+    <summary><span class="t-text"><h2>Video</h2><span class="t-sub">Record video, re-grade it with a film stock and export it.</span></span><span class="t-count">5 guides</span></summary>
+    <div class="topic-body">
+      <details class="guide" id="g-record-a-video" data-topic="t-video">
+        <summary><span class="g-text"><h3>Record a video</h3><span class="g-what">Record video with sound and pause or resume mid-take.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>In the mode row, tap <kbd>Video</kbd>.</li>
+          <li>Tap the red button to start recording. The timer shows the length.</li>
+          <li>Use the pause button to pause and resume.</li>
+          <li>Tap the stop square inside the ring to finish. The clip is saved in Cineham Studio.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> The clip keeps the film stock that was selected when you pressed record. You can change it afterwards in Studio.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-give-a-video-a-film-stock-and-export-it" data-topic="t-video">
+        <summary><span class="g-text"><h3>Give a video a film stock and export it</h3><span class="g-what">Re-grade a recorded clip with any film stock. The recording is never changed; you export a graded copy.</span></span><span class="g-plans"><span class="plan plus">Plus</span><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open Cineham Studio and tap the video.</li>
+          <li>Choose a film stock from the row, or one of your LUTs.</li>
+          <li>Change the Speed or switch on the Widescreen 2.39:1 crop if you want them.</li>
+          <li>Tap <kbd>EXPORT</kbd> and wait for the progress to reach 100%.</li>
+        
+          </ol>
+          <p class="tip"><b>Which plan.</b> Starter cannot export a film-graded video. Plus exports up to 1080p, Pro up to 4K, as far as the phone can encode.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-record-slow-motion" data-topic="t-video">
+        <summary><span class="g-text"><h3>Record slow motion</h3><span class="g-what">Record at a high frame rate and play it back slower.</span></span><span class="g-plans"><span class="plan plus">Plus</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>In the mode row, tap <kbd>Slow motion</kbd>.</li>
+          <li>Choose 1/2, 1/4 or 1/8 speed.</li>
+          <li>Tap the red button to record and again to stop.</li>
+          <li>Change the speed later in Studio with the Speed row.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Phones with a high-speed camera, usually 120 or 240 frames a second, play back smoothly. Others give a slower, less smooth effect.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-record-cinematic-video-with-focus-pulls" data-topic="t-video">
+        <summary><span class="g-text"><h3>Record Cinematic video with focus pulls</h3><span class="g-what">24 frames a second in a wide 2.39:1 frame, with smooth glides between two focus points.</span></span><span class="g-plans"><span class="plan plus">Plus</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>In the mode row, tap <kbd>Cinematic</kbd>. A 2.39:1 frame guide appears.</li>
+          <li>Tap the picture to focus on your first subject, then tap <kbd>Mark A</kbd>.</li>
+          <li>Focus on the second subject, then tap <kbd>Mark B</kbd>.</li>
+          <li>Tap the red button to record.</li>
+          <li>When you want focus to move, tap <kbd>1s</kbd>, <kbd>2s</kbd> or <kbd>4s</kbd>. Focus glides from A to B in that time.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Focus pulls need a phone with manual focus. Without it, the panel says so.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-record-a-time-lapse-hyperlapse-or-night-time-lapse" data-topic="t-video">
+        <summary><span class="g-text"><h3>Record a time-lapse, hyperlapse or night time-lapse</h3><span class="g-what">Compress minutes or hours into seconds.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>In the mode row, tap <kbd>Time-lapse</kbd>, <kbd>Hyperlapse</kbd> or <kbd>Night time-lapse</kbd>.</li>
+          <li>Choose the gap or speed from the chips above the film stock row. Time-lapse: 1, 2, 5 or 10 seconds. Hyperlapse: ×6, ×15 or ×30. Night: 5, 10 or 30 seconds.</li>
+          <li>Hold the phone steady or rest it on something, tap the red button, and tap again to stop.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Hyperlapse steadies the picture. Night time-lapse raises the brightness for dark scenes.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="topic" id="t-rolls">
+    <summary><span class="t-text"><h2>Film rolls</h2><span class="t-sub">Shoot a fixed number of photos on one stock and wait for them to develop.</span></span><span class="t-count">3 guides</span></summary>
+    <div class="topic-body">
+      <details class="guide" id="g-load-a-film-roll" data-topic="t-rolls">
+        <summary><span class="g-text"><h3>Load a film roll</h3><span class="g-what">Shoot a fixed number of photos on one film stock, then wait for them to develop, like real film.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Tap the roll icon at the top left of the camera to open Film Rolls.</li>
+          <li>Tap <kbd>Load a roll</kbd>.</li>
+          <li>Choose the film stock, then 12, 24 or 36 exposures.</li>
+          <li>Tap <kbd>Load roll</kbd>. The camera now shows the stock and how many exposures are left.</li>
+          <li>Shoot. Every photo takes the roll's stock, whatever the camera was set to.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Starter can have 1 roll open, Plus 3, Pro as many as you like. Shared rolls are not finished yet.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-finish-and-develop-a-roll" data-topic="t-rolls">
+        <summary><span class="g-text"><h3>Finish and develop a roll</h3><span class="g-what">See when your photos will be ready, and finish a roll early.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Keep shooting until the last exposure, or open Film Rolls and tap <kbd>REWIND</kbd> to finish early.</li>
+          <li>The roll starts developing. It is ready at the next 9 am that is at least an hour away.</li>
+          <li>Until then its photos stay hidden in Studio. After it develops they appear.</li>
+        
+          </ol>
+          <p class="tip"><b>Example.</b> Finish at 11:30 pm and it is ready at 9 am the next morning. Finish at 8:30 am and it is ready at 9 am the next day.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-switch-between-open-rolls" data-topic="t-rolls">
+        <summary><span class="g-text"><h3>Switch between open rolls</h3><span class="g-what">Keep more than one roll going, for example morning, afternoon and night.</span></span><span class="g-plans"><span class="plan plus">Plus</span><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open Film Rolls from the roll icon at the top left of the camera.</li>
+          <li>Tap the roll you want to shoot on. It shows <kbd>SHOOTING</kbd>.</li>
+          <li>Tap <kbd>REWIND</kbd> on any roll to finish it.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> If you reach your plan's limit, Load a roll offers the Plans screen.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="topic" id="t-luts">
+    <summary><span class="t-text"><h2>LUTs</h2><span class="t-sub">Import, make, share and use your own colour grades.</span></span><span class="t-count">7 guides</span></summary>
+    <div class="topic-body">
+      <details class="guide" id="g-open-the-luts-screen" data-topic="t-luts">
+        <summary><span class="g-text"><h3>Open the LUTs screen</h3><span class="g-what">All your LUTs live in one place.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Tap <kbd>CINEHAM</kbd> at the top centre of the camera.</li>
+          <li>In Settings, scroll to More and tap <kbd>LUTs</kbd>.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> A LUT is a saved colour grade. It works in any app that reads .cube files.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-import-a-lut" data-topic="t-luts">
+        <summary><span class="g-text"><h3>Import a LUT</h3><span class="g-what">Bring in a .cube file from Resolve, Lightroom, a colourist or a friend.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Save the .cube file on your phone.</li>
+          <li>Open the LUTs screen (Settings, More, LUTs).</li>
+          <li>Tap <kbd>Import .cube</kbd> and choose the file.</li>
+          <li>It appears under Your LUTs, named after the file, and is added to the end of the film stock row on the camera.</li>
+        
+          </ol>
+          <p class="tip"><b>If it is refused.</b> Cineham needs a 3D .cube file (it says LUT_3D_SIZE), up to 65 points and 20 MB. A 1D LUT is not accepted.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-make-a-lut" data-topic="t-luts">
+        <summary><span class="g-text"><h3>Make a LUT</h3><span class="g-what">Turn any film stock, or one of your own LUTs, into a reusable .cube file.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open the LUTs screen and tap <kbd>Make a LUT</kbd>.</li>
+          <li>Under Made from, choose the film stock to turn into a LUT.</li>
+          <li>Type a name of up to 24 characters.</li>
+          <li>Choose a size: Small (17 points), Standard (33) or Fine (65). Standard is a good start.</li>
+          <li>Tap <kbd>Make LUT</kbd>. It is saved under Your LUTs.</li>
+        
+          </ol>
+          <p class="tip"><b>Good to know.</b> A LUT holds colour only. Grain, glow around lights and the vignette are not saved in it. You can also make one while editing a photo or video: tap the <kbd>Save this as a LUT</kbd> icon at the top of the editor.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-share-a-lut" data-topic="t-luts">
+        <summary><span class="g-text"><h3>Share a LUT</h3><span class="g-what">Send one of your LUTs to someone as a .cube file.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open the LUTs screen.</li>
+          <li>On the LUT, tap the three-dot menu.</li>
+          <li>Tap <kbd>Export and share</kbd>.</li>
+          <li>Choose an app from the share sheet, such as Messages, Mail or Drive. The file is named after the LUT.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Anyone with a program that reads .cube files can use it, not only Cineham users.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-use-a-lut-and-make-it-the-default" data-topic="t-luts">
+        <summary><span class="g-text"><h3>Use a LUT and make it the default</h3><span class="g-what">Shoot with a LUT, and have the camera open with it.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>To use it now, tap the LUT on the LUTs screen, or tap its name at the end of the film stock row on the camera.</li>
+          <li>To open the camera with it every time, tap the three-dot menu on the LUT and choose <kbd>Set as default</kbd>.</li>
+          <li>Then go to Settings, near the top, and choose <kbd>Default settings</kbd> instead of Last used settings.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> The defaults, Default film, Mode, Lens, Exposure and Capture RAW, are in the same part of Settings.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-copy-the-film-settings-from-a-cineham-photo" data-topic="t-luts">
+        <summary><span class="g-text"><h3>Copy the film settings from a Cineham photo</h3><span class="g-what">Every photo saved by Cineham carries the settings it was made with. Add them to your own list.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open the LUTs screen.</li>
+          <li>Tap <kbd>From a Cineham photo</kbd> and choose a photo that was saved from Cineham.</li>
+          <li>The settings are saved under Your LUTs.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> A photo with no Cineham settings in it, for example a screenshot, is refused with a message.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-rename-or-delete-a-lut" data-topic="t-luts">
+        <summary><span class="g-text"><h3>Rename or delete a LUT</h3><span class="g-what">Keep your list tidy.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open the LUTs screen and tap the three-dot menu on the LUT.</li>
+          <li>Choose <kbd>Rename</kbd> and type 1 to 24 characters, or choose <kbd>Delete</kbd> and confirm.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Two LUTs cannot share a name. If you repeat one, Cineham adds a shade word, for example Teal and Teal Deep. Deleting a LUT does not change photos already saved with it.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="topic" id="t-studio">
+    <summary><span class="t-text"><h2>Studio</h2><span class="t-sub">Edit, finish and export your photos.</span></span><span class="t-count">4 guides</span></summary>
+    <div class="topic-body">
+      <details class="guide" id="g-edit-a-photo-in-studio" data-topic="t-studio">
+        <summary><span class="g-text"><h3>Edit a photo in Studio</h3><span class="g-what">Change the film stock or tune the picture after you have shot it. The original is never changed.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Tap the wand icon at the top right of the camera to open Cineham Studio.</li>
+          <li>Tap the photo you want to edit.</li>
+          <li>Pick a different film stock from the row under the picture, or choose None to see it unedited.</li>
+          <li>Drag the sliders. Starter has Exposure, Contrast, Saturation and Temperature. Tap a number to type an exact value.</li>
+          <li>Tap <kbd>SAVE</kbd> to save a finished copy to Photos.</li>
+        
+          </ol>
+          <p class="tip"><b>Plus.</b> Adds Tint, Fade, Grain, Grain size, Halation, Vignette and LUT strength. <b>Export size.</b> Starter saves up to 12 megapixels, Plus 24, Pro full size.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-bring-photos-and-videos-from-your-gallery" data-topic="t-studio">
+        <summary><span class="g-text"><h3>Bring photos and videos from your gallery</h3><span class="g-what">Edit pictures that were not shot in Cineham.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open Cineham Studio from the wand icon on the camera.</li>
+          <li>Tap the import icon at the top of Studio.</li>
+          <li>Choose <kbd>Import photos</kbd> or <kbd>Import a video</kbd>, then pick from your gallery.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> An empty Studio also shows an Import photos button.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-add-a-light-leak-film-border-or-date-stamp" data-topic="t-studio">
+        <summary><span class="g-text"><h3>Add a light leak, film border or date stamp</h3><span class="g-what">Finishing touches that make a photo feel like a print.</span></span><span class="g-plans"><span class="plan plus">Plus</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open a photo in Studio.</li>
+          <li>In the controls under the picture, choose a Light leak, a Border, or switch on Date imprint.</li>
+          <li>Tap <kbd>SAVE</kbd>.</li>
+        
+          </ol>
+          <p class="tip"><b>Automatically.</b> To add them to every new photo, open Settings and use the New photos section.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-blur-the-background-portrait" data-topic="t-studio">
+        <summary><span class="g-text"><h3>Blur the background (portrait)</h3><span class="g-what">Soften everything except your subject.</span></span><span class="g-plans"><span class="plan plus">Plus</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Shoot in Portrait mode, or open any photo in Studio.</li>
+          <li>Switch on Portrait blur.</li>
+          <li>Tap the picture to move the sharp area, then adjust Blur, Sharp area and Softness.</li>
+          <li>Tap <kbd>SAVE</kbd>.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> The blur is a soft cut-out around a point you choose. It is not a depth measurement from the camera.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="topic" id="t-settings">
+    <summary><span class="t-text"><h2>Settings and plans</h2><span class="t-sub">Choose what the camera opens with and see what your plan includes.</span></span><span class="t-count">2 guides</span></summary>
+    <div class="topic-body">
+      <details class="guide" id="g-choose-what-the-camera-opens-with" data-topic="t-settings">
+        <summary><span class="g-text"><h3>Choose what the camera opens with</h3><span class="g-what">Start every session with your favourite film stock, mode and lens, or pick up where you left off.</span></span><span class="g-plans"><span class="plan starter">Starter</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Tap <kbd>CINEHAM</kbd> at the top of the camera to open Settings.</li>
+          <li>Choose <kbd>Last used settings</kbd> to reopen exactly as you left it, or <kbd>Default settings</kbd> to use the ones below.</li>
+          <li>Under it set Default film, Mode, Lens, Exposure and Capture RAW.</li>
+        
+          </ol>
+          <p class="tip"><b>Tip.</b> Reset default settings puts them all back to standard.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-see-your-plan-and-what-it-includes" data-topic="t-settings">
+        <summary><span class="g-text"><h3>See your plan and what it includes</h3><span class="g-what">Check what you have and what the other plans add.</span></span><span class="g-plans"><span class="plan starter">Starter</span><span class="plan plus">Plus</span><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+          <li>Open Settings from <kbd>CINEHAM</kbd> at the top of the camera, then tap Plan. You can also tap the plans icon at the top of Studio.</li>
+          <li>Read what each plan includes and what it costs.</li>
+        
+          </ol>
+          <p class="tip"><b>Beta.</b> Everyone has Pro while the app is in beta, so nothing is locked. Buying a plan is not available yet.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="topic" id="t-pro">
+    <summary><span class="t-text"><h2>Pro tools</h2><span class="t-sub">Cinema mode, exposure tools, the shot director, storyboards, social sizes and more.</span></span><span class="t-count">9 guides</span></summary>
+    <div class="topic-body">
+      <details class="guide" id="g-turn-on-cinema-mode" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Turn on Cinema mode</h3><span class="g-what">See manual controls, histogram, zebras, waveform and focus peaking together while you film.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Open Cineham and choose a video mode on the mode strip (Video, Slow motion, Cinematic or a time-lapse).</li>
+            <li>Tap <b>Cinema mode</b> above the strip. You can also turn it on in Settings (tap CINEHAM at the top), under <b>Cinema mode</b>.</li>
+            <li>The manual panel opens, and the histogram, zebras, waveform and focus peaking switch on.</li>
+            <li>Tap <b>Cinema mode: on</b> again to turn it off. Each tool goes back to how it was before.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> Cinema mode needs Pro. Zebras and manual controls also need Plus, which Pro includes.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-use-the-waveform-false-colour-and-focus-peaking" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Use the waveform, false colour and focus peaking</h3><span class="g-what">Check exposure and focus from the sensor picture.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Tap <b>CINEHAM</b> at the top to open Settings.</li>
+            <li>Find <b>Waveform</b>, <b>False colour</b> and <b>Focus peaking</b> and turn on the ones you want.</li>
+            <li>Waveform: brightness across the picture, left to right, in the bottom-right corner.</li>
+            <li>False colour: blue is dark, green is a grey card, pink is skin, yellow is bright and red is clipping.</li>
+            <li>Focus peaking: green outlines show the sharp edges.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> These tools read the small preview picture before the film look is added. They are guides, not measurements.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-use-the-shot-director" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Use the shot director</h3><span class="g-what">Get framing, lens and movement advice for the scene in front of you.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Point the camera at your subject.</li>
+            <li>Tap the <b>light bulb</b> at the top of the camera screen.</li>
+            <li>Read the framing, lens and movement advice, and any warnings about blown highlights or dark shadows.</li>
+            <li>If you have set an accessory profile, its advice appears too.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> The advice comes from the light and colours the camera sees, on your phone. It cannot see faces or objects, so use your own eye too.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-make-a-storyboard" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Make a storyboard</h3><span class="g-what">Turn an idea into a shot list, b-roll ideas and the order of a short video.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Tap <b>CINEHAM</b> at the top to open Settings and tap <b>Storyboard</b>.</li>
+            <li>Type what the video is about, for example <i>A weekend in Lisbon</i>.</li>
+            <li>Choose a kind: Short reel, Travel, Interview, Product or Event.</li>
+            <li>Tap <b>Make the storyboard</b>.</li>
+            <li>Tap the copy icon at the top to copy it as text.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> The storyboard is a ready-made structure with your words in it. It is a starting point to edit, not a finished plan.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-save-a-photo-in-social-sizes" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Save a photo in social sizes</h3><span class="g-what">Save one photo as 16:9, 9:16, 1:1 and 4:5 in one go.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Open Cineham Studio and tap a photo.</li>
+            <li>Tap the <b>aspect ratio</b> icon in the top bar.</li>
+            <li>Cineham saves four copies, one in each shape, to where you chose to save in Settings.</li>
+            <li>The file names end in 16x9, 9x16, 1x1 and 4x5.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> Each copy is cut from the middle of the photo. The original is never changed.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-use-lens-and-zoom-presets" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Use lens and zoom presets</h3><span class="g-what">Jump to .5, 1×, 2×, Tele or 5× with one tap.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Open the camera in a photo or video mode.</li>
+            <li>Find the row of chips above the mode strip.</li>
+            <li>Tap a chip to switch to that lens or zoom.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> Only the lenses your phone has are listed. 2× and 5× are digital zoom on the main lens, so they lose some detail.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-set-an-accessory-profile" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Set an accessory profile</h3><span class="g-what">Tell Cineham about a tripod, gimbal, tele lens or filter.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Tap <b>CINEHAM</b> at the top to open Settings.</li>
+            <li>Under <b>Accessories</b>, tap the gear you are using.</li>
+            <li>A tripod adds a 3 second self-timer to photos. A tripod or gimbal turns software stabilising off. Every profile adds advice to the shot director.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> Cineham cannot tell what is attached, so you choose. Choose <b>Handheld</b> to go back.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-turn-on-hypersteady-and-watch-the-microphone-level" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Turn on HyperSteady and watch the microphone level</h3><span class="g-what">Steadier video, and a meter for sound.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>Tap <b>CINEHAM</b> at the top to open Settings and turn on <b>HyperSteady</b>.</li>
+            <li>Record a video. The phone uses its video stabilisation in every video mode.</li>
+            <li>While you record with sound, a level bar shows at the right of the picture. Green is fine, amber is loud and red is too loud.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> HyperSteady and the microphone meter work on Android for now. They are off on a gimbal profile.</p>
+        </div>
+      </details>
+      <details class="guide" id="g-grade-video-later-with-a-flat-base" data-topic="t-pro">
+        <summary><span class="g-text"><h3>Grade video later with a flat base</h3><span class="g-what">Record with a very flat look and grade it yourself.</span></span><span class="g-plans"><span class="plan pro">Pro</span></span></summary>
+        <div class="g-body">
+          <ol>
+            <li>On the film strip choose <b>Canvas 200</b> (flat) or <b>Vault 400</b> (very flat, log-style).</li>
+            <li>Record your video as usual.</li>
+            <li>Grade it in an editor. To use a Cineham stock on it, use <b>Make a LUT</b> in the LUTs screen and export a .cube file.</li>
+          </ol>
+          <p class="tip"><b>Tip.</b> These are graded from the processed picture, so they are not true sensor Log. They give you a flatter picture to work with.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+</div>
+    <p class="empty" id="empty" hidden>No guide matches. Try a shorter word.</p>
+
+    <p class="note" style="margin-top:30px"><b>Missing a guide?</b> Tell us what you tried to do at <a href="mailto:hello@cineham.com">hello@cineham.com</a> and we will write it.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:320px"><img src="assets/cineham-logo-ondark.svg" alt="Cineham" style="height:28px;width:auto;margin-bottom:14px"><p style="margin:0">Capture Life. Grade Like Cinema.<br>© <span data-year>2026</span> Cineham Labs</p></div>
+    <div class="cols">
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="howto.html">How to</a><a href="index.html#join">Join the beta</a></div>
+      <div><h4>Company</h4><a href="development.html">Roadmap</a><a href="compare.html">Compare</a><a href="features.html">Feature register</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="status.html">Status</a><a href="mailto:hello@cineham.com">hello@cineham.com</a></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var topics = Array.prototype.slice.call(document.querySelectorAll('details.topic'));
+  var guides = Array.prototype.slice.call(document.querySelectorAll('details.guide'));
+  var q = document.getElementById('q'), empty = document.getElementById('empty');
+
+  function openTarget() {
+    var id = (location.hash || '').slice(1);
+    var el = id && document.getElementById(id);
+    if (!el || !el.matches('details')) return;
+    if (el.classList.contains('guide')) { var t = document.getElementById(el.getAttribute('data-topic')); if (t) t.open = true; }
+    el.open = true;
+    el.scrollIntoView({ block: 'start' });
+  }
+
+  function filter() {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    guides.forEach(function (g) { g.hidden = !!term && g.textContent.toLowerCase().indexOf(term) === -1; });
+    topics.forEach(function (t) {
+      var any = t.querySelectorAll('details.guide:not([hidden])').length > 0;
+      t.hidden = !any;
+      if (any) shown++;
+      if (term && any) { t.open = true; }
+    });
+    empty.hidden = shown !== 0;
+  }
+
+  q.addEventListener('input', filter);
+  document.getElementById('open-all').addEventListener('click', function () { topics.forEach(function (t) { if (!t.hidden) t.open = true; }); });
+  document.getElementById('close-all').addEventListener('click', function () { topics.forEach(function (t) { t.open = false; }); guides.forEach(function (g) { g.open = false; }); });
+  guides.forEach(function (g) {
+    g.addEventListener('toggle', function () { if (g.open && history.replaceState) history.replaceState(null, '', '#' + g.id); });
+  });
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+})();
+</script>
+</body>
+</html>
