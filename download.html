@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cineham test build for Android</title>
+<meta name="description" content="Download the Cineham Android test build and tell us what works.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Cineham home"><img src="assets/cineham-logo-ondark.svg" alt="Cineham"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="development.html">Roadmap</a>
+      <a href="compare.html">Compare</a>
+      <a href="howto.html">How to</a>
+      <a href="features.html">Register</a>
+      <a href="index.html#join" class="btn btn-primary btn-sm">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <span class="kicker">Test build</span>
+    <h1 class="display split">Try Cineham on <em class="accent">Android</em></h1>
+    <p class="lead">An early test build for invited testers. It is not the final app, and it will have rough edges.</p>
+    <p class="updated">Version <b>0.4.0 (test 1)</b> · built <time datetime="2026-12-07">7 December 2026</time></p>
+  </div>
+</header>
+
+<section class="divider" style="padding-top:20px">
+  <div class="wrap">
+    <div class="legal">
+      <h2>Download</h2>
+      <p><a class="btn btn-primary" href="https://github.com/cinehamlabs/cineham-site/releases/download/v0.4.0-test1/cineham-0.4.0-test1.apk" download>Download the Android app (APK)</a></p>
+      <p>File size about 62 MB. Checksum (SHA-256, to check the file is intact): <code>7226017d9833bb0e0e231b22ebf0e74e0f51543cb44ff4f84796938917fd2915</code></p>
+      <p>Android phones only. There is no iPhone test build yet.</p>
+      <h2>Install it</h2>
+      <p>1. Open this page on your Android phone and tap the download button. 2. When the download finishes, tap the file. 3. Android may say your browser is not allowed to install apps. Tap <b>Settings</b>, allow it for this one install, and go back. 4. Tap <b>Install</b>, then <b>Open</b>. 5. Allow the camera and microphone when asked. After installing you can switch the permission off again.</p>
+      <p>This build is signed with a test key, so Google Play Protect may show a warning such as "unknown developer". Choose <b>Install anyway</b> only if you got this link from Cineham.</p>
+      <h2>What this build is</h2>
+      <p>It works fully offline: it asks for no internet access, sends nothing anywhere and needs no account. Your photos stay on your phone. During the test every tester gets the Pro features; nothing can be bought.</p>
+      <h2>What we would like you to try</h2>
+      <p>Take photos and a short video with a few film stocks. Try Burst, Night, HDR and Portrait. Open Studio and re-develop a photo. Import a picture. Try Settings, including Burst count. Then tell us what worked and what did not, and which phone you used.</p>
+      <h2>Known limits</h2>
+      <p>Most of the app has been tested on a computer-simulated phone, not on many real phones. Some features need hardware your phone may not have (RAW, manual focus, some lenses) and will say so. Live photo, Spatial, ProRes and similar features are planned and not in this build.</p>
+      <h2>Send feedback</h2>
+      <p>Email <a href="mailto:hello@cineham.com">hello@cineham.com</a> with your phone model, Android version, what you did and what happened. A screenshot helps. Please do not share this page publicly.</p>
+      <h2>Remove it</h2>
+      <p>Press and hold the Cineham icon, then choose Uninstall. Photos you saved to your gallery stay; copies kept inside Cineham are removed with the app.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:320px"><img src="assets/cineham-logo-ondark.svg" alt="Cineham" style="height:28px;width:auto;margin-bottom:14px"><p style="margin:0">Capture Life. Grade Like Cinema.<br>© <span data-year>2026</span> Cineham Labs</p></div>
+    <div class="cols">
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="howto.html">How to</a><a href="index.html#join">Join the beta</a></div>
+      <div><h4>Company</h4><a href="development.html">Roadmap</a><a href="compare.html">Compare</a><a href="features.html">Feature register</a><a href="privacy.html">Privacy</a><a href="support.html">Terms</a><a href="mailto:hello@cineham.com">hello@cineham.com</a></div>
+    </div>
+  </div>
+</footer>
+<script>
+document.getElementById('sf').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var body = 'Phone: ' + v('sf-phone') + '
+Cineham version: ' + v('sf-ver') + '
+
+' + v('sf-msg');
+  location.href = 'mailto:hello@cineham.com?subject=' + encodeURIComponent('Cineham support: ' + v('sf-kind')) + '&body=' + encodeURIComponent(body);
+});
+</script>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
